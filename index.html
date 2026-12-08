@@ -7,38 +7,89 @@
   <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background-color: #F3E5D8; color: #4A3525; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background: white; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); padding: 1.5rem; margin-bottom: 1.5rem; }
-    .btn { background-color: #6F4E37; color: white; border-radius: 12px; padding: 0.5rem 1rem; font-weight: bold; border: none; touch-action: manipulation; }
-    .btn:active { background-color: #4A3525; }
+    :root {
+      --bg-body: #F3E5D8;
+      --text-main: #4A3525;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #f9f9f9;
+      --bg-warm: rgba(243, 229, 216, 0.65);
+      --border-subtle: #e5e7eb;
+      --border-warm: rgba(210, 166, 121, 0.55);
+      --tab-inactive-bg: #e5d5c5;
+      --tab-inactive-text: #6F4E37;
+      --sub-inactive-bg: #f9f9f9;
+      --sub-inactive-text: #888888;
+      --sub-inactive-border: #dddddd;
+      --track-bg: #e5e7eb;
+      --primary: #6F4E37;
+      --primary-active: #4A3525;
+      --accent: #D2A679;
+      --accent-text: #4A3525;
+    }
+
+    body.dark {
+      --bg-body: #191310;
+      --text-main: #F3E5D8;
+      --bg-card: #241C17;
+      --bg-subtle: #1E1713;
+      --bg-warm: rgba(111, 78, 55, 0.25);
+      --border-subtle: #3A2D25;
+      --border-warm: rgba(210, 166, 121, 0.35);
+      --tab-inactive-bg: #2E231D;
+      --tab-inactive-text: #D2A679;
+      --sub-inactive-bg: #1E1713;
+      --sub-inactive-text: #B8A394;
+      --sub-inactive-border: #3A2D25;
+      --track-bg: #3A2D25;
+      --primary: #8C6244;
+      --primary-active: #6F4E37;
+      --accent: #D2A679;
+      --accent-text: #241C17;
+    }
+
+    body { background-color: var(--bg-body); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.25s, color 0.25s; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.12); padding: 1.5rem; margin-bottom: 1.5rem; transition: background-color 0.25s, border-color 0.25s; }
+    .btn { background-color: var(--primary); color: white; border-radius: 12px; padding: 0.5rem 1rem; font-weight: bold; border: none; touch-action: manipulation; }
+    .btn:active { background-color: var(--primary-active); }
     .btn-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
     .val-display { font-size: 1.5rem; font-weight: bold; min-width: 70px; text-align: center; }
     
-    .tab-btn { flex: 1; padding: 0.75rem; text-align: center; font-weight: bold; border-radius: 12px; transition: background-color 0.2s; }
-    .tab-active { background-color: #6F4E37; color: white; }
-    .tab-inactive { background-color: #e5d5c5; color: #6F4E37; }
+    .tab-btn { flex: 1; padding: 0.75rem 0.5rem; text-align: center; font-weight: bold; border-radius: 12px; transition: background-color 0.2s, color 0.2s; font-size: 0.95rem; }
+    .tab-active { background-color: var(--primary); color: white; }
+    .tab-inactive { background-color: var(--tab-inactive-bg); color: var(--tab-inactive-text); }
     
     .sub-tab-btn { flex: 1; padding: 0.5rem; text-align: center; font-size: 0.9rem; font-weight: bold; border-radius: 8px; transition: all 0.2s; }
-    .sub-active { background-color: #D2A679; color: #4A3525; }
-    .sub-inactive { background-color: #f9f9f9; color: #888; border: 1px solid #ddd; }
+    .sub-active { background-color: var(--accent); color: var(--accent-text); }
+    .sub-inactive { background-color: var(--sub-inactive-bg); color: var(--sub-inactive-text); border: 1px solid var(--sub-inactive-border); }
+
+    .drawer-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.25s ease; opacity: 0; }
+    .drawer-content.open { max-height: 1200px; opacity: 1; }
+    .filter-pill { padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 700; border-radius: 999px; transition: all 0.2s; white-space: nowrap; }
+    .filter-active { background-color: var(--primary); color: white; }
+    .filter-inactive { background-color: var(--bg-warm); color: var(--tab-inactive-text); border: 1px solid var(--border-warm); }
+
+    .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+    .surface-warm { background-color: var(--bg-warm); border: 1px solid var(--border-warm); }
+    .accent-text { color: var(--primary); }
+    body.dark .accent-text { color: var(--accent); }
+    .theme-toggle { width: 40px; height: 40px; border-radius: 12px; background-color: var(--bg-card); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; box-shadow: 0 2px 4px rgba(0,0,0,0.08); cursor: pointer; }
   </style>
 </head>
 <body class="p-4 pb-20 max-w-md mx-auto">
 
-  <h1 class="text-4xl font-extrabold text-center my-6" style="color: #6F4E37;">IBrewU ☕</h1>
+  <div class="relative flex items-center justify-center my-6">
+    <h1 class="text-4xl font-extrabold text-center accent-text">IBrewU ☕</h1>
+    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle absolute right-0" aria-label="Cambiar modo oscuro" title="Cambiar tema">🌙</button>
+  </div>
 
   <div class="flex gap-2 mb-6">
     <button id="tab-v60" class="tab-btn tab-active" onclick="setMainTab('v60')">V60</button>
     <button id="tab-aero" class="tab-btn tab-inactive" onclick="setMainTab('aero')">Aeropress</button>
+    <button id="tab-grind" class="tab-btn tab-inactive" onclick="setMainTab('grind')">Grind Settings</button>
   </div>
 
   <div class="card">
     <div id="menu-v60">
-      <div class="flex gap-2 mb-5">
-        <button id="sub-v60-std" class="sub-tab-btn sub-active" onclick="setSubTab('v60', 'std')">Estándar</button>
-        <button id="sub-v60-46" class="sub-tab-btn sub-inactive" onclick="setSubTab('v60', '46')">Tetsu Kasuya 4:6</button>
-      </div>
-
       <div id="controls-v60-std">
         <div class="flex justify-between items-center mb-5">
           <div class="font-bold">Café (g)</div>
@@ -60,74 +111,202 @@
           <div class="font-bold">Vertidos (Post-bloom)</div>
           <div class="flex items-center gap-3">
             <button class="btn btn-icon" onclick="updateVal('poursStd', -1)">-</button>
-            <span id="poursStdVal" class="val-display">3</span>
+            <span id="poursStdVal" class="val-display">2</span>
             <button class="btn btn-icon" onclick="updateVal('poursStd', 1)">+</button>
           </div>
         </div>
         <div class="flex justify-between items-center">
           <div class="font-bold">Agua Bloom</div>
           <div class="flex gap-2">
-            <button id="bloom2" class="btn" style="background-color: #6F4E37; color: white" onclick="setBloom(2)">x2</button>
-            <button id="bloom3" class="btn" style="background-color: #D2A679; color: #4A3525" onclick="setBloom(3)">x3</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="controls-v60-46" style="display: none;">
-        <p class="text-sm opacity-80 mb-4">Método 4:6 (Ratio 1:15). Divide el agua en 5 vertidos exactos para balancear dulzor, acidez y fuerza.</p>
-        <div class="flex justify-between items-center">
-          <div class="font-bold">Café (g)</div>
-          <div class="flex items-center gap-3">
-            <button class="btn btn-icon" onclick="updateVal('dose46', -1)">-</button>
-            <span id="dose46Val" class="val-display">20.0</span>
-            <button class="btn btn-icon" onclick="updateVal('dose46', 1)">+</button>
+            <button id="bloom2" class="btn" style="background-color: #D2A679; color: #4A3525" onclick="setBloom(2)">x2</button>
+            <button id="bloom3" class="btn" style="background-color: #6F4E37; color: white" onclick="setBloom(3)">x3</button>
           </div>
         </div>
       </div>
     </div>
 
     <div id="menu-aero" style="display: none;">
-      <div class="flex gap-2 mb-5">
+      <div class="grid grid-cols-2 gap-2 mb-5">
         <button id="sub-aero-hoff" class="sub-tab-btn sub-active" onclick="setSubTab('aero', 'hoff')">J. Hoffmann</button>
         <button id="sub-aero-cold" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'cold')">The AeroFlash</button>
+        <button id="sub-aero-sweet" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'sweet')">Sweet Treat</button>
+        <button id="sub-aero-drips" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'drips')">drips.yu hot aero</button>
       </div>
 
       <div id="controls-aero-hoff">
         <p class="text-sm opacity-80 font-medium">Receta clásica The Ultimate Aeropress.</p>
-        <div class="mt-4 flex gap-4">
-          <div class="bg-gray-50 p-3 rounded-xl flex-1 text-center border">
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="surface-subtle p-3 rounded-xl text-center">
             <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-xl text-[#6F4E37]">12g</div>
+            <div class="font-bold text-xl accent-text">12g</div>
           </div>
-          <div class="bg-gray-50 p-3 rounded-xl flex-1 text-center border">
+          <div class="surface-subtle p-3 rounded-xl text-center">
             <div class="text-xs opacity-70">Agua</div>
-            <div class="font-bold text-xl text-[#6F4E37]">200g</div>
+            <div class="font-bold text-xl accent-text">200g</div>
           </div>
+        </div>
+        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
+          <span class="font-semibold opacity-80">• Molienda objetivo</span>
+          <span class="font-bold accent-text">Medium-Fine</span>
         </div>
       </div>
 
       <div id="controls-aero-cold" style="display: none;">
         <p class="text-sm opacity-80 font-medium">Rápida, indulgente y consistentemente deliciosa sobre hielo.</p>
-        <div class="mt-4 flex gap-4">
-          <div class="bg-gray-50 p-3 rounded-xl flex-1 text-center border">
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="surface-subtle p-3 rounded-xl text-center">
             <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-xl text-[#6F4E37]">15g</div>
+            <div class="font-bold text-xl accent-text">15g</div>
           </div>
-          <div class="bg-gray-50 p-3 rounded-xl flex-1 text-center border">
+          <div class="surface-subtle p-3 rounded-xl text-center">
             <div class="text-xs opacity-70">Agua Caliente</div>
-            <div class="font-bold text-xl text-[#6F4E37]">120g</div>
+            <div class="font-bold text-xl accent-text">120g</div>
           </div>
+        </div>
+        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
+          <span class="font-semibold opacity-80">• Grind setting</span>
+          <span class="font-bold accent-text">Medium Fine Grind</span>
+        </div>
+      </div>
+
+      <div id="controls-aero-sweet" style="display: none;">
+        <p class="text-sm opacity-80 font-medium">Invertida · 1 filtro Aesir o 2 filtros estándar.</p>
+        <div class="mt-4 grid grid-cols-3 gap-2">
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Café</div>
+            <div class="font-bold text-lg accent-text">15g</div>
+          </div>
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Agua</div>
+            <div class="font-bold text-lg accent-text">220 mL</div>
+          </div>
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Temp.</div>
+            <div class="font-bold text-lg accent-text">91°C</div>
+          </div>
+        </div>
+        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
+          <span class="font-semibold opacity-80">• Molienda buscada</span>
+          <span class="font-bold accent-text">Medium (800 - 900 Microns)</span>
+        </div>
+      </div>
+
+      <div id="controls-aero-drips" style="display: none;">
+        <p class="text-sm opacity-80 font-medium">Invertida · Ideal para cafés funky y fermentados. Taza dulce, cremosa y floral.</p>
+        <div class="mt-4 grid grid-cols-3 gap-2">
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Café</div>
+            <div class="font-bold text-lg accent-text">12g</div>
+          </div>
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Agua</div>
+            <div class="font-bold text-lg accent-text">180 mL</div>
+          </div>
+          <div class="surface-subtle p-3 rounded-xl text-center">
+            <div class="text-xs opacity-70">Temp.</div>
+            <div class="font-bold text-lg accent-text">90°C</div>
+          </div>
+        </div>
+        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
+          <span class="font-semibold opacity-80">• Molienda objetivo</span>
+          <span class="font-bold accent-text">Medium-Fine</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu-grind" style="display: none;" class="space-y-4">
+      <div class="flex justify-between items-start gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold accent-text">1Zpresso K-Ultra</h2>
+          <p class="text-xs opacity-75">Rotaciones desde cero (100 clics/vuelta · lectura 0.XX)</p>
+        </div>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full surface-warm accent-text shrink-0">0 – 1400 µm</span>
+      </div>
+
+      <div class="surface-subtle p-3 rounded-xl">
+        <div class="flex justify-between text-[10px] font-bold opacity-70 mb-1">
+          <span>0 (0µm)</span>
+          <span>0.5 (380µm)</span>
+          <span>1.0 (760µm)</span>
+          <span>1.5+ (1140+µm)</span>
+        </div>
+        <div class="h-2 rounded-full flex overflow-hidden opacity-85" style="background-color: var(--track-bg);">
+          <div class="h-full bg-[#4A3525]" style="width: 15%" title="Extra Fine"></div>
+          <div class="h-full bg-[#6F4E37]" style="width: 14%" title="Fine"></div>
+          <div class="h-full bg-[#9E714C]" style="width: 14%" title="Medium Fine"></div>
+          <div class="h-full bg-[#D2A679]" style="width: 14%" title="Medium"></div>
+          <div class="h-full bg-[#DEC09E]" style="width: 14%" title="Medium Coarse"></div>
+          <div class="h-full bg-[#E8D6C0]" style="width: 15%" title="Coarse"></div>
+          <div class="h-full bg-[#F3E5D8]" style="width: 14%" title="Extra Coarse"></div>
+        </div>
+        <div class="flex justify-between text-[9px] opacity-65 mt-1">
+          <span>Extra Fine</span>
+          <span>Fine</span>
+          <span>Med-Fine</span>
+          <span>Medium</span>
+          <span>Med-Coarse</span>
+          <span>Coarse</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="grindTabFilters">
+        <button type="button" onclick="setGrinderFilter('all')" id="gf-all" class="filter-pill filter-active">Todos</button>
+        <button type="button" onclick="setGrinderFilter('v60')" id="gf-v60" class="filter-pill filter-inactive">V60 / Pour Over</button>
+        <button type="button" onclick="setGrinderFilter('aero')" id="gf-aero" class="filter-pill filter-inactive">AeroPress</button>
+        <button type="button" onclick="setGrinderFilter('espresso')" id="gf-espresso" class="filter-pill filter-inactive">Espresso</button>
+        <button type="button" onclick="setGrinderFilter('other')" id="gf-other" class="filter-pill filter-inactive">Inmersión / Otros</button>
+      </div>
+
+      <div id="grindTabChartList" class="space-y-2.5"></div>
+
+      <div class="p-3 rounded-xl surface-subtle text-xs space-y-1 opacity-90">
+        <div class="font-bold accent-text">Guía rápida K-Ultra (100 clics/vuelta · lectura 0.XX)</div>
+        <div>• <b>Ácido, débil o acuoso:</b> baja <b>3–5 clics</b> (molienda más fina).</div>
+        <div>• <b>Amargo, seco o astringente:</b> sube <b>3–5 clics</b> (molienda más gruesa).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card !p-4" id="grinderDrawerCard">
+    <button type="button" onclick="toggleGrinderDrawer()" class="w-full flex items-center justify-between gap-3 text-left" aria-expanded="false" id="grinderToggleBtn">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full surface-warm accent-text">1Zpresso K-Ultra</span>
+          <span class="text-xs opacity-60">Ajuste de molienda</span>
+        </div>
+        <div id="grinderSummaryLine" class="font-extrabold text-base mt-1 truncate">
+          Sugerido: 0.7.2 (72 clics)
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="grinderSummaryBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg text-white" style="background-color: var(--primary);">~547 µm</span>
+        <span id="grinderChevron" class="text-lg font-bold accent-text transition-transform duration-200">▾</span>
+      </div>
+    </button>
+
+    <div id="grinderDrawer" class="drawer-content">
+      <div class="pt-4 mt-4 space-y-4" style="border-top: 1px solid var(--border-subtle);">
+        <div id="grinderActiveBox" class="p-3.5 rounded-xl surface-warm">
+        </div>
+
+        <div id="grinderContextChart" class="space-y-2.5">
+        </div>
+
+        <div class="p-3 rounded-xl surface-subtle text-xs space-y-1 opacity-90">
+          <div class="font-bold accent-text">Guía rápida K-Ultra (100 clics/vuelta · lectura 0.XX)</div>
+          <div>• <b>Ácido, débil o acuoso:</b> baja <b>3–5 clics</b> (molienda más fina).</div>
+          <div>• <b>Amargo, seco o astringente:</b> sube <b>3–5 clics</b> (molienda más gruesa).</div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="flex justify-between items-end mb-4 border-b pb-4">
+  <div class="card" id="stepsCard">
+    <div class="flex justify-between items-end mb-4 pb-4" style="border-bottom: 1px solid var(--border-subtle);">
       <h2 class="text-xl font-bold">Pasos a seguir</h2>
       <div class="text-right" id="totalWaterContainer">
         <div class="text-sm opacity-80">Agua Total</div>
-        <div id="totalWater" class="text-3xl font-extrabold" style="color: #6F4E37;">240.0g</div>
+        <div id="totalWater" class="text-3xl font-extrabold accent-text">240.0g</div>
       </div>
     </div>
     <div id="stepsList" class="space-y-3">
@@ -136,37 +315,231 @@
 
   <script>
     let mainTab = 'v60';
-    let subV60 = 'std';
     let subAero = 'hoff';
 
     let doseStd = 15.0;
     let ratioStd = 16.0;
-    let poursStd = 3;
-    let bloomMult = 2;
-    let dose46 = 20.0;
+    let poursStd = 2;
+    let bloomMult = 3;
+
+    let grinderDrawerOpen = false;
+    let grinderFilter = 'all';
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerText = isDark ? '☀️' : '🌙';
+      btn.title = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.body.classList.contains('dark');
+      applyTheme(nextDark);
+      try { localStorage.setItem('ibrewu_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    try {
+      if (localStorage.getItem('ibrewu_theme') === 'dark') {
+        applyTheme(true);
+      }
+    } catch (e) {}
+
+    // Escala de referencia 1Zpresso K-Ultra (100 clics por vuelta; ~7.6 µm por clic en tabla de partículas)
+    const K_ULTRA_CHART = [
+      { id: 'turkish', name: 'Turkish', category: 'other', minClicks: 5, maxClicks: 29, microns: '40 – 220 µm', profile: 'Extra Fina' },
+      { id: 'espresso', name: 'Espresso', category: 'espresso', minClicks: 23, maxClicks: 50, microns: '180 – 380 µm', profile: 'Fina' },
+      { id: 'aeropress', name: 'AeroPress', category: 'aero', minClicks: 42, maxClicks: 126, microns: '320 – 960 µm', profile: 'Fina a Media-Gruesa' },
+      { id: 'moka', name: 'Moka Pot', category: 'other', minClicks: 47, maxClicks: 87, microns: '360 – 660 µm', profile: 'Media-Fina a Media' },
+      { id: 'v60', name: 'V60', category: 'v60', minClicks: 52, maxClicks: 92, microns: '400 – 700 µm', profile: 'Media-Fina a Media' },
+      { id: 'pourover', name: 'Pour Over (General)', category: 'v60', minClicks: 54, maxClicks: 122, microns: '410 – 930 µm', profile: 'Media-Fina a Media-Gruesa' },
+      { id: 'siphon', name: 'Siphon / Steep-and-release', category: 'other', minClicks: 49, maxClicks: 109, microns: '375 – 825 µm', profile: 'Media-Fina a Media-Gruesa' },
+      { id: 'french', name: 'French Press', category: 'other', minClicks: 91, maxClicks: 170, microns: '690 – 1300 µm', profile: 'Media a Extra Gruesa' },
+      { id: 'coldbrew', name: 'Cold Brew / Cold Drip', category: 'other', minClicks: 105, maxClicks: 190, microns: '800 – 1440 µm', profile: 'Media-Gruesa a Extra Gruesa' }
+    ];
+
+    function formatKUltra(clicks) {
+      const rot = Math.floor(clicks / 100);
+      const rem = clicks % 100;
+      const num = Math.floor(rem / 10);
+      const click = rem % 10;
+      return `${rot}.${num}.${click}`;
+    }
+
+    function clicksToApproxMicrons(clicks) {
+      return Math.round(clicks * 7.6);
+    }
+
+    function getGrindSuggestion() {
+      if (mainTab === 'v60') {
+        const doseAdj = Math.round((doseStd - 15) / 2.5);
+        const pourAdj = (poursStd - 2) * 2;
+        const suggested = Math.max(52, Math.min(92, 72 + doseAdj + pourAdj));
+        const approxMicrons = clicksToApproxMicrons(suggested);
+        return {
+          recipeName: 'V60 Estándar',
+          chartMethodId: 'v60',
+          suggestedClicks: suggested,
+          rangeMin: 52,
+          rangeMax: 92,
+          targetLabel: `~${approxMicrons} µm (Media)`,
+          reason: `Calculado para ${doseStd.toFixed(1)}g y ${poursStd} vertido${poursStd > 1 ? 's' : ''} post-bloom.`
+        };
+      }
+
+      if (subAero === 'hoff') {
+        return {
+          recipeName: 'AeroPress · J. Hoffmann',
+          chartMethodId: 'aeropress',
+          suggestedClicks: 65,
+          rangeMin: 53,
+          rangeMax: 79,
+          targetLabel: 'Medium-Fine (~495 µm)',
+          reason: 'Extracción rápida estándar de 2 min; punto dulce en el centro de Medium-Fine.'
+        };
+      }
+      if (subAero === 'cold') {
+        return {
+          recipeName: 'AeroPress · The AeroFlash',
+          chartMethodId: 'aeropress',
+          suggestedClicks: 58,
+          rangeMin: 50,
+          rangeMax: 72,
+          targetLabel: 'Medium Fine Grind (~440 µm)',
+          reason: 'Concentrado sobre hielo (120g agua): molienda algo más fina para compensar la menor agua caliente.'
+        };
+      }
+      if (subAero === 'sweet') {
+        return {
+          recipeName: 'AeroPress · Sweet Treat',
+          chartMethodId: 'aeropress',
+          suggestedClicks: 112,
+          rangeMin: 105,
+          rangeMax: 118,
+          targetLabel: 'Medium (800 - 900 Microns)',
+          reason: 'Equivalencia directa a 800–900 µm en la gráfica K-Ultra (1 vuelta completa + 5 a 18 clics) para 2:45–3:00 min.'
+        };
+      }
+      return {
+        recipeName: 'AeroPress · drips.yu hot aero',
+        chartMethodId: 'aeropress',
+        suggestedClicks: 62,
+        rangeMin: 53,
+        rangeMax: 79,
+        targetLabel: 'Medium-Fine (~470 µm)',
+        reason: 'Equilibrio dulce y sedoso para cafés fermentados/funky con 2 min de infusión a 90°C.'
+      };
+    }
+
+    function toggleGrinderDrawer() {
+      grinderDrawerOpen = !grinderDrawerOpen;
+      const drawer = document.getElementById('grinderDrawer');
+      const chevron = document.getElementById('grinderChevron');
+      const btn = document.getElementById('grinderToggleBtn');
+      drawer.classList.toggle('open', grinderDrawerOpen);
+      chevron.style.transform = grinderDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      btn.setAttribute('aria-expanded', grinderDrawerOpen ? 'true' : 'false');
+    }
+
+    function setGrinderFilter(filter) {
+      grinderFilter = filter;
+      ['all', 'v60', 'aero', 'espresso', 'other'].forEach(id => {
+        document.getElementById('gf-' + id).className = id === filter ? 'filter-pill filter-active' : 'filter-pill filter-inactive';
+      });
+      renderGrinderPanel();
+    }
+
+    function renderChartCard(item, highlightClicks = null) {
+      const maxScale = 190;
+      const midClicks = Math.round((item.minClicks + item.maxClicks) / 2);
+      const leftPct = (item.minClicks / maxScale) * 100;
+      const widthPct = Math.max(6, ((item.maxClicks - item.minClicks) / maxScale) * 100);
+      const midPct = (midClicks / maxScale) * 100;
+      const activePct = highlightClicks !== null ? Math.min(99, Math.max(1, (highlightClicks / maxScale) * 100)) : null;
+
+      return `
+        <div class="p-3 rounded-xl ${highlightClicks !== null ? 'surface-warm' : 'surface-subtle'}">
+          <div class="flex justify-between items-center gap-2">
+            <div class="font-bold text-sm">
+              ${item.name}
+              ${highlightClicks !== null ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded text-white align-middle" style="background-color: var(--primary);">Activo</span>' : ''}
+            </div>
+            <div class="text-xs font-extrabold accent-text">${formatKUltra(item.minClicks)} – ${formatKUltra(item.maxClicks)} <span class="font-normal opacity-75">(${item.minClicks}–${item.maxClicks})</span></div>
+          </div>
+          <div class="relative h-2.5 rounded-full my-2.5 overflow-visible" style="background-color: var(--track-bg);">
+            <div class="absolute top-0 bottom-0 rounded-full" style="left: ${leftPct.toFixed(1)}%; width: ${widthPct.toFixed(1)}%; background-color: ${highlightClicks !== null ? 'var(--primary)' : 'var(--accent)'};"></div>
+            <div class="absolute -top-0.5 w-1 rounded-full opacity-80" style="left: calc(${midPct.toFixed(1)}% - 2px); height: 14px; background-color: var(--text-main);" title="Intermedio: ${formatKUltra(midClicks)}"></div>
+            ${activePct !== null ? `<div class="absolute -top-1 w-1.5 rounded-full ring-2 ring-white" style="left: calc(${activePct.toFixed(1)}% - 3px); height: 18px; background-color: var(--text-main);" title="Sugerido: ${formatKUltra(highlightClicks)}"></div>` : ''}
+          </div>
+          <div class="flex justify-between items-center text-[11px] opacity-80 gap-2">
+            <span>${item.profile}</span>
+            <span class="font-semibold">Intermedio: <b class="accent-text">${formatKUltra(midClicks)}</b> (${midClicks}) · ${item.microns}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrinderPanel() {
+      const suggestion = getGrindSuggestion();
+      const dialStr = formatKUltra(suggestion.suggestedClicks);
+      const rangeStr = `${formatKUltra(suggestion.rangeMin)} – ${formatKUltra(suggestion.rangeMax)}`;
+      const midRecipeClicks = Math.round((suggestion.rangeMin + suggestion.rangeMax) / 2);
+
+      document.getElementById('grinderSummaryLine').innerText = `Sugerido: ${dialStr} (${suggestion.suggestedClicks} clics)`;
+      document.getElementById('grinderSummaryBadge').innerText = suggestion.targetLabel.split('(')[0].trim();
+
+      document.getElementById('grinderActiveBox').innerHTML = `
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider accent-text">Ajuste recomendado · ${suggestion.recipeName}</div>
+            <div class="text-2xl font-extrabold mt-0.5">${dialStr} <span class="text-base font-bold opacity-75">(${suggestion.suggestedClicks} clics)</span></div>
+            <div class="text-xs font-semibold accent-text mt-0.5">${suggestion.targetLabel}</div>
+          </div>
+          <div class="text-right shrink-0 surface-subtle px-2.5 py-1.5 rounded-lg">
+            <div class="text-[10px] uppercase opacity-65 font-bold">Rango receta</div>
+            <div class="text-xs font-extrabold">${rangeStr}</div>
+            <div class="text-[11px] opacity-75">Intermedio: <b>${formatKUltra(midRecipeClicks)}</b> (${midRecipeClicks})</div>
+          </div>
+        </div>
+        <p class="text-xs opacity-85 mt-2 leading-relaxed">${suggestion.reason}</p>
+      `;
+
+      const contextItems = K_ULTRA_CHART.filter(item => item.category === (mainTab === 'v60' ? 'v60' : 'aero'));
+      document.getElementById('grinderContextChart').innerHTML = contextItems
+        .map(item => renderChartCard(item, item.id === suggestion.chartMethodId ? suggestion.suggestedClicks : null))
+        .join('');
+
+      const items = grinderFilter === 'all'
+        ? K_ULTRA_CHART
+        : K_ULTRA_CHART.filter(item => item.category === grinderFilter);
+
+      document.getElementById('grindTabChartList').innerHTML = items
+        .map(item => renderChartCard(item, null))
+        .join('');
+    }
 
     function setMainTab(tab) {
       mainTab = tab;
       document.getElementById('tab-v60').className = tab === 'v60' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
       document.getElementById('tab-aero').className = tab === 'aero' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
+      document.getElementById('tab-grind').className = tab === 'grind' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
       document.getElementById('menu-v60').style.display = tab === 'v60' ? 'block' : 'none';
       document.getElementById('menu-aero').style.display = tab === 'aero' ? 'block' : 'none';
+      document.getElementById('menu-grind').style.display = tab === 'grind' ? 'block' : 'none';
+
+      const isRecipeTab = tab !== 'grind';
+      document.getElementById('grinderDrawerCard').style.display = isRecipeTab ? 'block' : 'none';
+      document.getElementById('stepsCard').style.display = isRecipeTab ? 'block' : 'none';
+
       renderRecipe();
     }
 
     function setSubTab(parent, sub) {
-      if(parent === 'v60') {
-        subV60 = sub;
-        document.getElementById('sub-v60-std').className = sub === 'std' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
-        document.getElementById('sub-v60-46').className = sub === '46' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
-        document.getElementById('controls-v60-std').style.display = sub === 'std' ? 'block' : 'none';
-        document.getElementById('controls-v60-46').style.display = sub === '46' ? 'block' : 'none';
-      } else {
+      if (parent === 'aero') {
         subAero = sub;
-        document.getElementById('sub-aero-hoff').className = sub === 'hoff' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
-        document.getElementById('sub-aero-cold').className = sub === 'cold' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
-        document.getElementById('controls-aero-hoff').style.display = sub === 'hoff' ? 'block' : 'none';
-        document.getElementById('controls-aero-cold').style.display = sub === 'cold' ? 'block' : 'none';
+        ['hoff', 'cold', 'sweet', 'drips'].forEach(id => {
+          document.getElementById('sub-aero-' + id).className = sub === id ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+          document.getElementById('controls-aero-' + id).style.display = sub === id ? 'block' : 'none';
+        });
       }
       renderRecipe();
     }
@@ -175,7 +548,6 @@
       if(type === 'doseStd') { doseStd = Math.max(5, doseStd + delta); document.getElementById('doseStdVal').innerText = doseStd.toFixed(1); }
       if(type === 'ratioStd') { ratioStd = Math.max(10, Math.min(20, ratioStd + delta)); document.getElementById('ratioStdVal').innerText = ratioStd.toFixed(1); }
       if(type === 'poursStd') { poursStd = Math.max(1, Math.min(5, poursStd + delta)); document.getElementById('poursStdVal').innerText = poursStd; }
-      if(type === 'dose46') { dose46 = Math.max(5, dose46 + delta); document.getElementById('dose46Val').innerText = dose46.toFixed(1); }
       renderRecipe();
     }
 
@@ -190,12 +562,12 @@
 
     function renderStep(title, desc, scaleVal, color) {
       return `
-        <div class="flex justify-between items-center p-4 rounded-xl" style="background-color: #f9f9f9; border-left: 5px solid ${color};">
+        <div class="flex justify-between items-center p-4 rounded-xl surface-subtle" style="border-left: 5px solid ${color};">
           <div>
             <div class="font-bold text-lg">${title}</div>
             <div class="text-sm opacity-80">${desc}</div>
           </div>
-          <div class="text-right">
+          <div class="text-right shrink-0 ml-3">
             <div class="text-xs opacity-70">Báscula</div>
             <div class="font-black text-xl">${scaleVal}</div>
           </div>
@@ -208,35 +580,19 @@
       
       if (mainTab === 'v60') {
         document.getElementById('totalWaterContainer').style.display = 'block';
-        
-        if(subV60 === 'std') {
-          const totalWater = doseStd * ratioStd;
-          document.getElementById('totalWater').innerText = totalWater.toFixed(1) + 'g';
-          
-          const bloomWater = doseStd * bloomMult;
-          const remainingWater = totalWater - bloomWater;
-          const waterPerPour = remainingWater / poursStd;
-          
-          let runningTotal = bloomWater;
-          stepsHtml += renderStep('1. Bloom', `Añadir ${bloomWater.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#6F4E37');
-          
-          for(let i=1; i<=poursStd; i++) {
-            runningTotal += waterPerPour;
-            stepsHtml += renderStep(`${i + 1}. Vertido ${i}`, `Añadir ${waterPerPour.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#D2A679');
-          }
+        const totalWater = doseStd * ratioStd;
+        document.getElementById('totalWater').innerText = totalWater.toFixed(1) + 'g';
 
-        } else if (subV60 === '46') {
-          const totalWater = dose46 * 15;
-          document.getElementById('totalWater').innerText = totalWater.toFixed(1) + 'g';
-          
-          const pourSize = totalWater / 5;
-          let runningTotal = 0;
-          
-          for(let i=1; i<=5; i++) {
-            runningTotal += pourSize;
-            let phase = i <= 2 ? ' (Dulzor/Acidez)' : ' (Fuerza)';
-            stepsHtml += renderStep(`${i}. Vertido${phase}`, `Añadir ${pourSize.toFixed(1)}g y esperar que filtre`, `${runningTotal.toFixed(1)}g`, i <= 2 ? '#6F4E37' : '#D2A679');
-          }
+        const bloomWater = doseStd * bloomMult;
+        const remainingWater = totalWater - bloomWater;
+        const waterPerPour = remainingWater / poursStd;
+
+        let runningTotal = bloomWater;
+        stepsHtml += renderStep('1. Bloom', `Añadir ${bloomWater.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#6F4E37');
+
+        for(let i=1; i<=poursStd; i++) {
+          runningTotal += waterPerPour;
+          stepsHtml += renderStep(`${i + 1}. Vertido ${i}`, `Añadir ${waterPerPour.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#D2A679');
         }
       } else {
         document.getElementById('totalWaterContainer').style.display = 'none';
@@ -253,10 +609,22 @@
           stepsHtml += renderStep('3. Presionar', 'Pon la jarra en la báscula a 0 y presiona suavemente.', '-', '#6F4E37');
           stepsHtml += renderStep('4. Hielo (Ratio 1:2)', 'Pesa el café extraído y añade hielo a la mitad de su peso (ej: 100g café -> 50g hielo).', '-', '#3b82f6');
           stepsHtml += renderStep('5. Enfriar', 'Remover hasta que se derrita, servir sobre hielo nuevo y disfrutar.', '-', '#3b82f6');
+        } else if (subAero === 'sweet') {
+          stepsHtml += renderStep('1. Preparación', 'Aeropress invertida con 1 filtro Aesir (o 2 estándar). Añadir 15g de café (Medium 800-900 µm) y agitar para nivelar la cama.', '-', '#6F4E37');
+          stepsHtml += renderStep('2. Bloom (0:00 - 0:40)', 'Verter 70 mL a 91°C en menos de 15s, swirl vigoroso ~5s y dejar en bloom hasta 0:40.', '70g', '#6F4E37');
+          stepsHtml += renderStep('3. Vertido (0:40 - 1:00)', 'A 0:40 verter hasta completar 220 mL a 91°C antes de 1:00.', '220g', '#D2A679');
+          stepsHtml += renderStep('4. Remover y reposar (1:00 - 2:00)', 'Remover adelante y atrás ~15s. A 1:30 poner tapa y reposar hasta 2:00.', '-', '#D2A679');
+          stepsHtml += renderStep('5. Voltear y presionar (2:00 - 3:00)', 'A 2:00 voltear y presionar ~45s - 1 min hasta escuchar el siseo ("The Hiss"). Agitar jarra y disfrutar.', '-', '#6F4E37');
+        } else if (subAero === 'drips') {
+          stepsHtml += renderStep('1. Preparación', 'Molienda media-fina, calentar agua a 90°C, Aeropress invertida y añadir 12g de café.', '-', '#6F4E37');
+          stepsHtml += renderStep('2. Agua', 'Verter 180 mL de agua a 90°C.', '180g', '#6F4E37');
+          stepsHtml += renderStep('3. Infusión', 'Mojar el filtro, cerrar tapa, agitar suavemente (swirl) y esperar 2 minutos.', '-', '#D2A679');
+          stepsHtml += renderStep('4. Presionar', 'Presionar suavemente durante 20-25 segundos y disfrutar.', '-', '#6F4E37');
         }
       }
       
       document.getElementById('stepsList').innerHTML = stepsHtml;
+      renderGrinderPanel();
     }
 
     renderRecipe();

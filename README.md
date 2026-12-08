@@ -22,12 +22,18 @@
 IBrewU es súper intuitiva, **funciona sin internet (offline)** y puedes instalarla en tu móvil como una app nativa. 
 
 ### 🌪️ Métodos para V60
-*   **🧮 Calculadora Estándar:** Elige tus gramos, tu ratio (1:15, 1:16, etc.), los vertidos que quieres hacer y si prefieres un *bloom* de x2 o x3. La app te calcula exactamente cuánta agua echar en cada paso y qué número debes ver en tu báscula.
-*   **⚖️ Método 4:6 (Tetsu Kasuya):** La clásica receta del campeón mundial, automatizada en 5 vertidos exactos para balancear dulzor, acidez y fuerza.
+*   **🧮 Calculadora Estándar:** Elige tus gramos, tu ratio (1:15, 1:16, etc.), los vertidos que quieres hacer (2 por defecto tras el bloom) y si prefieres un *bloom* de x3 (predeterminado) o x2. La app te calcula exactamente cuánta agua echar en cada paso y qué número debes ver en tu báscula.
 
 ### 🚀 Métodos para Aeropress
 *   **🏆 The Ultimate Aeropress (James Hoffmann):** La guía paso a paso de la famosa receta estándar de 12g de café y 200g de agua.
 *   **🧊 The AeroFlash (Coffee Drips.yu):** Una receta rápida, indulgente y consistente para prepararte el mejor Aeropress sobre hielo (*Iced Coffee*).
+*   **🍯 Sweet Treat:** Receta invertida de 15g / 220 mL a 91°C con molienda media (800 - 900 µm).
+*   **🌸 drips.yu hot aero:** Receta invertida de 12g / 180 mL a 90°C pensada para cafés fermentados o *funky*.
+
+### ⚙️ Guía de Molienda (1Zpresso K-Ultra) y Modo Oscuro
+*   **Pestaña `Grind Settings`:** Tabla visual completa por rangos (`0 – 1400 µm`) con punto intermedio calculado, filtros por método y guía rápida de ajuste.
+*   **Panel contextual en recetas:** Sugerencia automática y rango filtrado únicamente al método activo (V60 o Aeropress).
+*   **Modo Claro / Oscuro:** Botón en la esquina superior derecha (modo claro por defecto) con preferencia guardada en el navegador.
 
 ---
 
