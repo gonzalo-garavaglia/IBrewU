@@ -33,7 +33,13 @@ IBrewU es súper intuitiva, **funciona sin internet (offline)** y puedes instala
 ### ⚙️ Guía de Molienda (1Zpresso K-Ultra) y Modo Oscuro
 *   **Pestaña `Grind Settings`:** Tabla visual completa por rangos (`0 – 1400 µm`) con punto intermedio calculado, filtros por método y guía rápida de ajuste.
 *   **Panel contextual en recetas:** Sugerencia automática y rango filtrado únicamente al método activo (V60 o Aeropress).
-*   **Modo Claro / Oscuro:** Botón en la esquina superior derecha (modo claro por defecto) con preferencia guardada en el navegador.
+*   **Modo Oscuro por defecto:** Tema oscuro predeterminado con botón en la esquina superior derecha para alternar a modo claro (preferencia guardada en el navegador).
+
+### 🆕 Última actualización (Update)
+*   **V60 simplificada:** Eliminado el método 4:6; valores predeterminados actualizados a **bloom x3** y **2 vertidos post-bloom**.
+*   **Nuevas recetas en Aeropress:** Añadidas **Sweet Treat** (con molienda `Medium 800 - 900 Microns`) y **drips.yu hot aero**, además de añadir el ajuste `Medium Fine Grind` en **The AeroFlash**.
+*   **1Zpresso K-Ultra:** Nueva pestaña `Grind Settings` con rangos, punto intermedio y guía rápida, más sugerencia automática por receta.
+*   **Modo Oscuro predeterminado:** Estética oscura estilo espresso por defecto con selector rápido arriba a la derecha.
 
 ---
 
