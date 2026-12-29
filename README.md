@@ -36,6 +36,9 @@ IBrewU es súper intuitiva, **funciona sin internet (offline)** y puedes instala
 *   **Modo Oscuro por defecto:** Tema oscuro predeterminado con botón en la esquina superior derecha para alternar a modo claro (preferencia guardada en el navegador).
 
 ### 🆕 Última actualización (Update)
+*   **Pestaña `Mis Cafés` (`localStorage`):** Acceso discreto en la barra superior con sub-vistas **Activos** y **Archivo**. Guarda nombre, tostador, origen, proceso, tueste, clics de K-Ultra, temperatura, ratio y estado. Incluye botón **Clonar ajuste** desde el archivo, sugerencia automática al crear cafés con el mismo `origen + proceso` (o `proceso`) y **Exportar/Importar JSON**.
+*   **Calculadora de dosis sobrante:** Introduce los gramos que quedan al final de la bolsa para recalcular el agua total y los vertidos manteniendo el ratio del café o receta seleccionada.
+*   **Asistente Dial-in (`¿Cómo salió?`):** Para **V60 estándar**, **AeroPress J. Hoffmann** y **AeroPress The AeroFlash**, con 4 diagnósticos, modo conservador de temperatura para cafés `Anaeróbico/Co-fermentado` (tope recomendado 92 °C), **Opción A (Molienda/Ratio)** y **Opción B (Temp/Tiempo)** con botón **Aplicar** e historial por café.
 *   **V60 simplificada:** Eliminado el método 4:6; valores predeterminados actualizados a **bloom x3** y **2 vertidos post-bloom**.
 *   **Nuevas recetas en Aeropress:** Añadidas **Sweet Treat** (con molienda `Medium 800 - 900 Microns`) y **drips.yu hot aero**, además de añadir el ajuste `Medium Fine Grind` en **The AeroFlash**.
 *   **1Zpresso K-Ultra:** Nueva pestaña `Grind Settings` con rangos, punto intermedio y guía rápida, más sugerencia automática por receta.
