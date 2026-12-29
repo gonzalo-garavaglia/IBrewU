@@ -78,10 +78,12 @@
 <body class="p-4 pb-20 max-w-md mx-auto dark">
 
   <div class="relative flex items-center justify-center my-6">
+    <button type="button" id="misCafesToggleBtn" onclick="toggleMisCafesView()" class="theme-toggle absolute left-0 !w-auto px-2.5 text-xs font-bold gap-1" aria-label="Abrir Mis Cafés" title="Mis Cafés">☕<span class="hidden sm:inline"> Mis Cafés</span></button>
     <h1 class="text-4xl font-extrabold text-center accent-text">IBrewU ☕</h1>
     <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle absolute right-0" aria-label="Cambiar modo claro" title="Cambiar a modo claro">☀️</button>
   </div>
 
+  <div id="mainBrewView">
   <div class="flex gap-2 mb-6">
     <button id="tab-v60" class="tab-btn tab-active" onclick="setMainTab('v60')">V60</button>
     <button id="tab-aero" class="tab-btn tab-inactive" onclick="setMainTab('aero')">Aeropress</button>
@@ -310,6 +312,170 @@
       </div>
     </div>
     <div id="stepsList" class="space-y-3">
+    </div>
+  </div>
+  </div>
+
+  <!-- Vista: Mis Cafés -->
+  <div id="view-mis-cafes" style="display: none;" class="space-y-4">
+    <div class="card !p-4">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl font-extrabold accent-text">Mis Cafés</h2>
+          <p class="text-xs opacity-75">Guardado localmente en este navegador</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openCoffeeForm()" class="btn text-xs !py-2 !px-3">+ Nuevo</button>
+          <button type="button" onclick="toggleMisCafesView(false)" class="filter-pill filter-inactive">← Volver</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button type="button" id="mc-sub-activos" class="sub-tab-btn sub-active" onclick="setCoffeeSubTab('activos')">Activos</button>
+        <button type="button" id="mc-sub-archivo" class="sub-tab-btn sub-inactive" onclick="setCoffeeSubTab('archivo')">Archivo</button>
+      </div>
+
+      <!-- Formulario crear/editar -->
+      <div id="coffeeFormCard" style="display: none;" class="surface-subtle rounded-xl p-3.5 mb-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <div id="coffeeFormTitle" class="font-bold text-sm accent-text">Nuevo café</div>
+          <button type="button" onclick="closeCoffeeForm()" class="text-xs opacity-70 hover:opacity-100">Cerrar ✕</button>
+        </div>
+
+        <div id="archiveSuggestionBox" style="display: none;" class="surface-warm p-2.5 rounded-lg text-xs flex items-center justify-between gap-2">
+          <span id="archiveSuggestionText"></span>
+          <button type="button" onclick="applyArchiveSuggestion()" class="btn text-[11px] !py-1 !px-2 shrink-0">Usar base</button>
+        </div>
+
+        <input type="hidden" id="cf-id">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Nombre *</label>
+            <input id="cf-name" type="text" placeholder="Ej. Finca El Paraíso" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Tostador</label>
+            <input id="cf-roaster" type="text" placeholder="Ej. Nomad" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Origen</label>
+            <input id="cf-origin" type="text" placeholder="Perú, Etiopía..." oninput="checkArchiveSuggestion()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Proceso</label>
+            <select id="cf-process" onchange="checkArchiveSuggestion()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+              <option value="Lavado">Lavado</option>
+              <option value="Natural">Natural</option>
+              <option value="Anaeróbico/Co-fermentado">Anaeróbico/Co-fermentado</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Tueste</label>
+            <select id="cf-roast" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+              <option value="Claro">Claro</option>
+              <option value="Omni/Medio">Omni/Medio</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Estado</label>
+            <select id="cf-status" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+              <option value="Activo">Activo</option>
+              <option value="Terminado">Terminado</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Clics K-Ultra</label>
+            <input id="cf-clicks" type="number" min="20" max="150" step="1" value="72" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Temp. (°C)</label>
+            <input id="cf-temp" type="number" min="80" max="100" step="1" value="93" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Ratio (1:X)</label>
+            <input id="cf-ratio" type="number" min="6" max="20" step="0.5" value="16" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold opacity-75 block mb-1">Receta base</label>
+            <select id="cf-recipe" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+              <option value="v60">V60 estándar</option>
+              <option value="hoff">AeroPress J. Hoffmann</option>
+              <option value="aeroflash">AeroPress The AeroFlash</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2 justify-end pt-1">
+          <button type="button" onclick="closeCoffeeForm()" class="filter-pill filter-inactive">Cancelar</button>
+          <button type="button" onclick="saveCoffeeForm()" class="btn text-xs !py-1.5 !px-3">Guardar</button>
+        </div>
+      </div>
+
+      <div id="coffeeList" class="space-y-3"></div>
+    </div>
+
+    <!-- Calculadora de dosis sobrante -->
+    <div class="card !p-4 space-y-3">
+      <div>
+        <h3 class="text-base font-extrabold accent-text">Calculadora de dosis sobrante</h3>
+        <p class="text-xs opacity-75">Recalcula agua y vertidos con lo que queda al final de la bolsa.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[11px] font-bold opacity-75 block mb-1">Café / Ratio</label>
+          <select id="lo-coffee" onchange="renderLeftoverCalc()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);"></select>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold opacity-75 block mb-1">Gramos restantes</label>
+          <input id="lo-grams" type="number" min="1" max="50" step="0.5" value="11.5" oninput="renderLeftoverCalc()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+        </div>
+      </div>
+      <div id="lo-result" class="surface-warm rounded-xl p-3 text-xs space-y-1.5"></div>
+    </div>
+
+    <!-- Asistente Dial-in -->
+    <div class="card !p-4 space-y-3">
+      <div>
+        <h3 class="text-base font-extrabold accent-text">Asistente Dial-in · ¿Cómo salió?</h3>
+        <p class="text-xs opacity-75">Para V60 estándar, AeroPress J. Hoffmann y The AeroFlash.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[11px] font-bold opacity-75 block mb-1">Café</label>
+          <select id="di-coffee" onchange="onDialInContextChange()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);"></select>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold opacity-75 block mb-1">Receta</label>
+          <select id="di-recipe" onchange="renderDialInSuggestions()" class="w-full rounded-lg px-2.5 py-1.5 text-sm surface-subtle" style="background: var(--bg-card); color: var(--text-main);">
+            <option value="v60">V60 estándar</option>
+            <option value="hoff">AeroPress J. Hoffmann</option>
+            <option value="aeroflash">AeroPress The AeroFlash</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="di-btn-acido" onclick="selectDialInTaste('acido')" class="sub-tab-btn sub-inactive text-xs">Ácido/Salado</button>
+        <button type="button" id="di-btn-amargo" onclick="selectDialInTaste('amargo')" class="sub-tab-btn sub-inactive text-xs">Amargo/Astringente</button>
+        <button type="button" id="di-btn-aguado" onclick="selectDialInTaste('aguado')" class="sub-tab-btn sub-inactive text-xs">Aguado/Sin cuerpo</button>
+        <button type="button" id="di-btn-intenso" onclick="selectDialInTaste('intenso')" class="sub-tab-btn sub-inactive text-xs">Muy intenso/Pesado</button>
+      </div>
+
+      <div id="di-results" class="space-y-2.5"></div>
+    </div>
+
+    <!-- Exportar / Importar JSON -->
+    <div class="card !p-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="text-xs font-bold opacity-80">Copia de seguridad (localStorage)</div>
+        <div class="flex gap-2">
+          <button type="button" onclick="exportCoffeesJson()" class="filter-pill filter-inactive">Exportar JSON</button>
+          <label class="filter-pill filter-inactive cursor-pointer">
+            Importar JSON
+            <input type="file" id="importJsonInput" accept="application/json,.json" onchange="importCoffeesJson(event)" style="display: none;">
+          </label>
+        </div>
+      </div>
+      <div id="ioStatusMsg" class="text-[11px] opacity-75 mt-2" style="display: none;"></div>
     </div>
   </div>
 
@@ -626,6 +792,578 @@
       renderGrinderPanel();
     }
 
+    // ===== MIS CAFÉS (localStorage) =====
+    const COFFEES_STORAGE_KEY = 'ibrewu_coffees_v1';
+    let coffees = [];
+    let misCafesOpen = false;
+    let coffeeSubTab = 'activos';
+    let pendingArchiveSuggestion = null;
+    let dialInTaste = 'acido';
+
+    const RECIPE_LABELS = {
+      v60: 'V60 estándar',
+      hoff: 'AeroPress J. Hoffmann',
+      aeroflash: 'AeroPress The AeroFlash'
+    };
+
+    const TASTE_LABELS = {
+      acido: 'Ácido/Salado',
+      amargo: 'Amargo/Astringente',
+      aguado: 'Aguado/Sin cuerpo',
+      intenso: 'Muy intenso/Pesado'
+    };
+
+    function loadCoffees() {
+      try {
+        const raw = localStorage.getItem(COFFEES_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) coffees = parsed;
+        }
+      } catch (e) {
+        coffees = [];
+      }
+    }
+
+    function saveCoffees() {
+      try {
+        localStorage.setItem(COFFEES_STORAGE_KEY, JSON.stringify(coffees));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleMisCafesView(forceState) {
+      misCafesOpen = typeof forceState === 'boolean' ? forceState : !misCafesOpen;
+      document.getElementById('mainBrewView').style.display = misCafesOpen ? 'none' : 'block';
+      document.getElementById('view-mis-cafes').style.display = misCafesOpen ? 'block' : 'none';
+      if (misCafesOpen) {
+        renderMisCafes();
+      }
+    }
+
+    function setCoffeeSubTab(sub) {
+      coffeeSubTab = sub;
+      document.getElementById('mc-sub-activos').className = sub === 'activos' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      document.getElementById('mc-sub-archivo').className = sub === 'archivo' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      renderCoffeeList();
+    }
+
+    function openCoffeeForm(coffeeToEdit = null, isClone = false) {
+      const card = document.getElementById('coffeeFormCard');
+      card.style.display = 'block';
+      pendingArchiveSuggestion = null;
+      document.getElementById('archiveSuggestionBox').style.display = 'none';
+
+      if (coffeeToEdit && !isClone) {
+        document.getElementById('coffeeFormTitle').innerText = 'Editar café';
+        document.getElementById('cf-id').value = coffeeToEdit.id;
+        document.getElementById('cf-name').value = coffeeToEdit.name || '';
+        document.getElementById('cf-roaster').value = coffeeToEdit.roaster || '';
+        document.getElementById('cf-origin').value = coffeeToEdit.origin || '';
+        document.getElementById('cf-process').value = coffeeToEdit.process || 'Lavado';
+        document.getElementById('cf-roast').value = coffeeToEdit.roast || 'Claro';
+        document.getElementById('cf-status').value = coffeeToEdit.status || 'Activo';
+        document.getElementById('cf-clicks').value = coffeeToEdit.clicks ?? 72;
+        document.getElementById('cf-temp').value = coffeeToEdit.temp ?? 93;
+        document.getElementById('cf-ratio').value = coffeeToEdit.ratio ?? 16;
+        document.getElementById('cf-recipe').value = coffeeToEdit.recipe || 'v60';
+      } else if (coffeeToEdit && isClone) {
+        document.getElementById('coffeeFormTitle').innerText = 'Clonar ajuste desde archivo';
+        document.getElementById('cf-id').value = '';
+        document.getElementById('cf-name').value = coffeeToEdit.name ? `${coffeeToEdit.name} (nuevo)` : '';
+        document.getElementById('cf-roaster').value = coffeeToEdit.roaster || '';
+        document.getElementById('cf-origin').value = coffeeToEdit.origin || '';
+        document.getElementById('cf-process').value = coffeeToEdit.process || 'Lavado';
+        document.getElementById('cf-roast').value = coffeeToEdit.roast || 'Claro';
+        document.getElementById('cf-status').value = 'Activo';
+        document.getElementById('cf-clicks').value = coffeeToEdit.clicks ?? 72;
+        document.getElementById('cf-temp').value = coffeeToEdit.temp ?? 93;
+        document.getElementById('cf-ratio').value = coffeeToEdit.ratio ?? 16;
+        document.getElementById('cf-recipe').value = coffeeToEdit.recipe || 'v60';
+      } else {
+        document.getElementById('coffeeFormTitle').innerText = 'Nuevo café';
+        document.getElementById('cf-id').value = '';
+        document.getElementById('cf-name').value = '';
+        document.getElementById('cf-roaster').value = '';
+        document.getElementById('cf-origin').value = '';
+        document.getElementById('cf-process').value = 'Lavado';
+        document.getElementById('cf-roast').value = 'Claro';
+        document.getElementById('cf-status').value = 'Activo';
+        document.getElementById('cf-clicks').value = 72;
+        document.getElementById('cf-temp').value = 93;
+        document.getElementById('cf-ratio').value = 16;
+        document.getElementById('cf-recipe').value = 'v60';
+        checkArchiveSuggestion();
+      }
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeCoffeeForm() {
+      document.getElementById('coffeeFormCard').style.display = 'none';
+      pendingArchiveSuggestion = null;
+    }
+
+    function checkArchiveSuggestion() {
+      const id = document.getElementById('cf-id').value;
+      const box = document.getElementById('archiveSuggestionBox');
+      if (id) { box.style.display = 'none'; return; }
+
+      const origin = document.getElementById('cf-origin').value.trim().toLowerCase();
+      const process = document.getElementById('cf-process').value;
+      const archived = coffees.filter(c => c.status === 'Terminado');
+      if (!archived.length) { box.style.display = 'none'; return; }
+
+      let match = null;
+      let matchType = '';
+      if (origin) {
+        match = archived.find(c => (c.origin || '').trim().toLowerCase() === origin && c.process === process);
+        if (match) matchType = 'origen + proceso';
+      }
+      if (!match) {
+        match = archived.find(c => c.process === process);
+        if (match) matchType = 'proceso';
+      }
+
+      if (match) {
+        pendingArchiveSuggestion = match;
+        document.getElementById('archiveSuggestionText').innerHTML =
+          `Coincide por <b>${matchType}</b> con <b>${escapeHtml(match.name)}</b> (${match.clicks} clics, ${match.temp}°C, 1:${match.ratio}).`;
+        box.style.display = 'flex';
+      } else {
+        pendingArchiveSuggestion = null;
+        box.style.display = 'none';
+      }
+    }
+
+    function applyArchiveSuggestion() {
+      if (!pendingArchiveSuggestion) return;
+      document.getElementById('cf-clicks').value = pendingArchiveSuggestion.clicks ?? 72;
+      document.getElementById('cf-temp').value = pendingArchiveSuggestion.temp ?? 93;
+      document.getElementById('cf-ratio').value = pendingArchiveSuggestion.ratio ?? 16;
+      document.getElementById('cf-roast').value = pendingArchiveSuggestion.roast || 'Claro';
+      document.getElementById('cf-recipe').value = pendingArchiveSuggestion.recipe || 'v60';
+      document.getElementById('archiveSuggestionBox').style.display = 'none';
+    }
+
+    function saveCoffeeForm() {
+      const name = document.getElementById('cf-name').value.trim();
+      if (!name) {
+        alert('Introduce el nombre del café.');
+        return;
+      }
+      const id = document.getElementById('cf-id').value;
+      const payload = {
+        name,
+        roaster: document.getElementById('cf-roaster').value.trim(),
+        origin: document.getElementById('cf-origin').value.trim(),
+        process: document.getElementById('cf-process').value,
+        roast: document.getElementById('cf-roast').value,
+        status: document.getElementById('cf-status').value,
+        clicks: Math.max(20, Math.min(150, parseInt(document.getElementById('cf-clicks').value, 10) || 72)),
+        temp: Math.max(80, Math.min(100, parseInt(document.getElementById('cf-temp').value, 10) || 93)),
+        ratio: Math.max(6, Math.min(20, parseFloat(document.getElementById('cf-ratio').value) || 16)),
+        recipe: document.getElementById('cf-recipe').value || 'v60'
+      };
+
+      if (id) {
+        const idx = coffees.findIndex(c => c.id === id);
+        if (idx !== -1) coffees[idx] = { ...coffees[idx], ...payload };
+      } else {
+        coffees.unshift({
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          ...payload,
+          history: []
+        });
+      }
+
+      saveCoffees();
+      closeCoffeeForm();
+      renderMisCafes();
+    }
+
+    function editCoffee(id) {
+      const c = coffees.find(x => x.id === id);
+      if (c) openCoffeeForm(c, false);
+    }
+
+    function cloneCoffee(id) {
+      const c = coffees.find(x => x.id === id);
+      if (c) openCoffeeForm(c, true);
+    }
+
+    function toggleCoffeeStatus(id) {
+      const c = coffees.find(x => x.id === id);
+      if (!c) return;
+      c.status = c.status === 'Activo' ? 'Terminado' : 'Activo';
+      saveCoffees();
+      renderMisCafes();
+    }
+
+    function deleteCoffee(id) {
+      if (!confirm('¿Eliminar este café y su historial?')) return;
+      coffees = coffees.filter(x => x.id !== id);
+      saveCoffees();
+      renderMisCafes();
+    }
+
+    function renderCoffeeList() {
+      const targetStatus = coffeeSubTab === 'activos' ? 'Activo' : 'Terminado';
+      const list = coffees.filter(c => c.status === targetStatus);
+      const container = document.getElementById('coffeeList');
+
+      if (!list.length) {
+        container.innerHTML = `<div class="surface-subtle rounded-xl p-4 text-center text-xs opacity-75">
+          ${targetStatus === 'Activo' ? 'No tienes cafés activos aún. Pulsa "+ Nuevo" para añadir el primero.' : 'No hay cafés en el archivo todavía.'}
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        const meta = [c.roaster, c.origin, c.process, c.roast].filter(Boolean).map(escapeHtml).join(' · ');
+        const historyHtml = (c.history && c.history.length)
+          ? `<details class="mt-2 pt-2 text-[11px]" style="border-top: 1px solid var(--border-subtle);">
+               <summary class="cursor-pointer font-bold opacity-80">Historial dial-in (${c.history.length})</summary>
+               <div class="mt-1.5 space-y-1">
+                 ${c.history.slice(0, 5).map(h => `<div class="surface-subtle rounded p-1.5 opacity-85"><b>${escapeHtml(h.date)}</b> · ${escapeHtml(h.taste)} (${escapeHtml(h.option)}): ${escapeHtml(h.summary)}</div>`).join('')}
+               </div>
+             </details>`
+          : '';
+
+        return `
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="flex justify-between items-start gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm truncate">${escapeHtml(c.name)}</div>
+                <div class="text-[11px] opacity-75">${meta || 'Sin detalles'}</div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-warm accent-text shrink-0">${RECIPE_LABELS[c.recipe] || 'V60'}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center text-xs">
+              <div class="rounded-lg p-1.5" style="background: var(--bg-card);">
+                <div class="text-[10px] opacity-65">K-Ultra</div>
+                <div class="font-extrabold accent-text">${formatKUltra(c.clicks)} <span class="font-normal opacity-70">(${c.clicks})</span></div>
+              </div>
+              <div class="rounded-lg p-1.5" style="background: var(--bg-card);">
+                <div class="text-[10px] opacity-65">Temp.</div>
+                <div class="font-extrabold accent-text">${c.temp}°C</div>
+              </div>
+              <div class="rounded-lg p-1.5" style="background: var(--bg-card);">
+                <div class="text-[10px] opacity-65">Ratio</div>
+                <div class="font-extrabold accent-text">1:${c.ratio}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              ${c.status === 'Terminado' ? `<button type="button" onclick="cloneCoffee('${c.id}')" class="btn text-[11px] !py-1 !px-2.5">Clonar ajuste</button>` : ''}
+              <button type="button" onclick="editCoffee('${c.id}')" class="filter-pill filter-inactive !text-[11px]">Editar</button>
+              <button type="button" onclick="toggleCoffeeStatus('${c.id}')" class="filter-pill filter-inactive !text-[11px]">${c.status === 'Activo' ? 'Archivar' : 'Reactivar'}</button>
+              <button type="button" onclick="deleteCoffee('${c.id}')" class="filter-pill filter-inactive !text-[11px] opacity-75">Eliminar</button>
+            </div>
+            ${historyHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateCoffeeSelectors() {
+      const active = coffees.filter(c => c.status === 'Activo');
+      const allSorted = [...active, ...coffees.filter(c => c.status !== 'Activo')];
+
+      const loSel = document.getElementById('lo-coffee');
+      const prevLo = loSel.value;
+      loSel.innerHTML = `<option value="__default_v60">V60 estándar (1:${ratioStd.toFixed(1)})</option>` +
+        `<option value="__default_hoff">AeroPress J. Hoffmann (1:16.7)</option>` +
+        `<option value="__default_aeroflash">AeroPress The AeroFlash (1:8)</option>` +
+        allSorted.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (1:${c.ratio})</option>`).join('');
+      if ([...loSel.options].some(o => o.value === prevLo)) loSel.value = prevLo;
+
+      const diSel = document.getElementById('di-coffee');
+      const prevDi = diSel.value;
+      if (allSorted.length) {
+        diSel.innerHTML = allSorted.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${c.status === 'Activo' ? 'Activo' : 'Arch.'})</option>`).join('');
+        if ([...diSel.options].some(o => o.value === prevDi)) diSel.value = prevDi;
+      } else {
+        diSel.innerHTML = `<option value="">Sin cafés guardados</option>`;
+      }
+    }
+
+    function renderLeftoverCalc() {
+      const sel = document.getElementById('lo-coffee').value;
+      const grams = Math.max(0.5, parseFloat(document.getElementById('lo-grams').value) || 0);
+      let ratio = ratioStd;
+      let recipe = 'v60';
+      let label = 'V60 estándar';
+
+      if (sel === '__default_hoff') {
+        ratio = 200 / 12; recipe = 'hoff'; label = 'AeroPress J. Hoffmann';
+      } else if (sel === '__default_aeroflash') {
+        ratio = 8; recipe = 'aeroflash'; label = 'AeroPress The AeroFlash';
+      } else if (sel && sel !== '__default_v60') {
+        const c = coffees.find(x => x.id === sel);
+        if (c) {
+          ratio = c.ratio;
+          recipe = c.recipe || 'v60';
+          label = `${c.name} · ${RECIPE_LABELS[recipe] || 'V60'}`;
+        }
+      }
+
+      const totalWater = grams * ratio;
+      let details = '';
+      if (recipe === 'v60') {
+        const bloom = grams * 3;
+        const pour = Math.max(0, (totalWater - bloom) / 2);
+        details = `
+          <div>• <b>Bloom (x3):</b> ${bloom.toFixed(1)}g <span class="opacity-70">(báscula: ${bloom.toFixed(1)}g)</span></div>
+          <div>• <b>Vertido 1:</b> +${pour.toFixed(1)}g <span class="opacity-70">(báscula: ${(bloom + pour).toFixed(1)}g)</span></div>
+          <div>• <b>Vertido 2:</b> +${pour.toFixed(1)}g <span class="opacity-70">(báscula: ${totalWater.toFixed(1)}g)</span></div>
+        `;
+      } else if (recipe === 'aeroflash') {
+        const estYield = Math.max(0, totalWater - grams * 1.3);
+        const ice = estYield * 0.5;
+        details = `
+          <div>• <b>Agua caliente:</b> ${totalWater.toFixed(1)}g (infusión 2–3 min)</div>
+          <div>• <b>Hielo estimado (~1:2 sobre extraído):</b> ${ice.toFixed(0)}g aprox.</div>
+        `;
+      } else {
+        details = `
+          <div>• <b>Agua total:</b> ${totalWater.toFixed(1)}g</div>
+          <div>• <b>Pasos:</b> 2 min infusión → swirl → 30s reposo → presionar suave.</div>
+        `;
+      }
+
+      document.getElementById('lo-result').innerHTML = `
+        <div class="flex justify-between items-center">
+          <span class="font-bold accent-text">${escapeHtml(label)}</span>
+          <span class="font-extrabold">Total: ${totalWater.toFixed(1)}g agua (1:${ratio.toFixed(1)})</span>
+        </div>
+        <div class="pt-1 space-y-0.5 opacity-90">${details}</div>
+      `;
+    }
+
+    function onDialInContextChange() {
+      const id = document.getElementById('di-coffee').value;
+      const c = coffees.find(x => x.id === id);
+      if (c && c.recipe) {
+        document.getElementById('di-recipe').value = c.recipe;
+      }
+      renderDialInSuggestions();
+    }
+
+    function selectDialInTaste(taste) {
+      dialInTaste = taste;
+      ['acido', 'amargo', 'aguado', 'intenso'].forEach(t => {
+        document.getElementById('di-btn-' + t).className = t === taste
+          ? 'sub-tab-btn sub-active text-xs'
+          : 'sub-tab-btn sub-inactive text-xs';
+      });
+      renderDialInSuggestions();
+    }
+
+    function buildDialInOptions(coffee, recipe, taste) {
+      const curClicks = coffee ? coffee.clicks : (recipe === 'v60' ? 72 : recipe === 'hoff' ? 65 : 58);
+      const curTemp = coffee ? coffee.temp : 92;
+      const curRatio = coffee ? coffee.ratio : (recipe === 'aeroflash' ? 8 : 16);
+      const isAnaerobic = coffee && coffee.process === 'Anaeróbico/Co-fermentado';
+      const isLight = !coffee || coffee.roast === 'Claro';
+      const tempCap = isAnaerobic ? 92 : (isLight ? 96 : 94);
+
+      let optA = {};
+      let optB = {};
+
+      if (taste === 'acido') {
+        const dClicks = recipe === 'v60' ? -4 : -3;
+        optA = {
+          title: 'Opción A (Molienda/Ratio)',
+          desc: `Aumenta extracción: baja ${Math.abs(dClicks)} clics (${curClicks} → ${Math.max(20, curClicks + dClicks)}).`,
+          newClicks: Math.max(20, curClicks + dClicks),
+          newRatio: curRatio,
+          newTemp: curTemp
+        };
+        const targetTemp = Math.min(tempCap, curTemp + 2);
+        const tempNote = isAnaerobic && curTemp >= 92
+          ? `Modo conservador Anaeróbico (tope 92°C): mantén ${targetTemp}°C y alarga +15–20s.`
+          : `Sube temp. (${curTemp}°C → ${targetTemp}°C)${recipe === 'v60' ? ' o alarga el bloom +10s' : ' y deja +20s de infusión'}.`;
+        optB = {
+          title: 'Opción B (Temp/Tiempo)',
+          desc: tempNote,
+          newClicks: curClicks,
+          newRatio: curRatio,
+          newTemp: targetTemp
+        };
+      } else if (taste === 'amargo') {
+        const dClicks = recipe === 'v60' ? 4 : 3;
+        optA = {
+          title: 'Opción A (Molienda/Ratio)',
+          desc: `Reduce extracción: sube ${dClicks} clics (${curClicks} → ${Math.min(150, curClicks + dClicks)}).`,
+          newClicks: Math.min(150, curClicks + dClicks),
+          newRatio: curRatio,
+          newTemp: curTemp
+        };
+        const targetTemp = Math.max(84, curTemp - 2);
+        optB = {
+          title: 'Opción B (Temp/Tiempo)',
+          desc: `Baja temp. (${curTemp}°C → ${targetTemp}°C)${recipe === 'v60' ? ' y reduce agitación' : ' y recorta 20s de infusión'}.`,
+          newClicks: curClicks,
+          newRatio: curRatio,
+          newTemp: targetTemp
+        };
+      } else if (taste === 'aguado') {
+        const nextRatio = Math.max(6, Math.round((curRatio - 1) * 10) / 10);
+        optA = {
+          title: 'Opción A (Molienda/Ratio)',
+          desc: `Más cuerpo/concentración: baja ratio (1:${curRatio} → 1:${nextRatio}).`,
+          newClicks: curClicks,
+          newRatio: nextRatio,
+          newTemp: curTemp
+        };
+        const targetTemp = Math.min(tempCap, curTemp + 1);
+        optB = {
+          title: 'Opción B (Temp/Tiempo)',
+          desc: isAnaerobic && curTemp >= 92
+            ? `Modo conservador (tope 92°C): mantén ${targetTemp}°C y añade +15s de infusión.`
+            : `Sube temp. (${curTemp}°C → ${targetTemp}°C) o añade un swirl suave.`,
+          newClicks: curClicks,
+          newRatio: curRatio,
+          newTemp: targetTemp
+        };
+      } else {
+        const nextRatio = Math.min(20, Math.round((curRatio + 1) * 10) / 10);
+        optA = {
+          title: 'Opción A (Molienda/Ratio)',
+          desc: `Más limpieza/claridad: sube ratio (1:${curRatio} → 1:${nextRatio}).`,
+          newClicks: curClicks,
+          newRatio: nextRatio,
+          newTemp: curTemp
+        };
+        const targetTemp = Math.max(84, curTemp - 2);
+        optB = {
+          title: 'Opción B (Temp/Tiempo)',
+          desc: `Baja temp. (${curTemp}°C → ${targetTemp}°C) y acorta 15–20s de contacto.`,
+          newClicks: curClicks,
+          newRatio: curRatio,
+          newTemp: targetTemp
+        };
+      }
+
+      return { optA, optB, isAnaerobic, tempCap };
+    }
+
+    function renderDialInSuggestions() {
+      const container = document.getElementById('di-results');
+      const id = document.getElementById('di-coffee').value;
+      const recipe = document.getElementById('di-recipe').value;
+      const coffee = coffees.find(x => x.id === id) || null;
+      const { optA, optB, isAnaerobic } = buildDialInOptions(coffee, recipe, dialInTaste);
+
+      const note = isAnaerobic
+        ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg surface-warm"><b>Modo conservador:</b> proceso Anaeróbico/Co-fermentado (tope recomendado 92°C).</div>`
+        : '';
+
+      const renderCard = (opt, key) => `
+        <div class="surface-subtle rounded-xl p-3 flex items-start justify-between gap-3">
+          <div class="text-xs space-y-0.5">
+            <div class="font-bold accent-text">${opt.title}</div>
+            <div class="opacity-85">${opt.desc}</div>
+          </div>
+          <button type="button" ${coffee ? '' : 'disabled style="opacity:0.45;cursor:not-allowed;"'} onclick="applyDialInOption('${key}')" class="btn text-[11px] !py-1.5 !px-2.5 shrink-0">Aplicar</button>
+        </div>
+      `;
+
+      container.innerHTML = note + renderCard(optA, 'A') + renderCard(optB, 'B');
+    }
+
+    function applyDialInOption(key) {
+      const id = document.getElementById('di-coffee').value;
+      const recipe = document.getElementById('di-recipe').value;
+      const coffee = coffees.find(x => x.id === id);
+      if (!coffee) return;
+
+      const { optA, optB } = buildDialInOptions(coffee, recipe, dialInTaste);
+      const chosen = key === 'A' ? optA : optB;
+
+      const prevClicks = coffee.clicks;
+      const prevRatio = coffee.ratio;
+      const prevTemp = coffee.temp;
+
+      coffee.clicks = chosen.newClicks;
+      coffee.ratio = chosen.newRatio;
+      coffee.temp = chosen.newTemp;
+
+      const summaryParts = [];
+      if (prevClicks !== coffee.clicks) summaryParts.push(`Clics ${prevClicks}→${coffee.clicks}`);
+      if (prevRatio !== coffee.ratio) summaryParts.push(`Ratio 1:${prevRatio}→1:${coffee.ratio}`);
+      if (prevTemp !== coffee.temp) summaryParts.push(`Temp ${prevTemp}°C→${coffee.temp}°C`);
+
+      if (!Array.isArray(coffee.history)) coffee.history = [];
+      coffee.history.unshift({
+        date: new Date().toLocaleDateString('es-ES'),
+        taste: TASTE_LABELS[dialInTaste] || dialInTaste,
+        option: `Opción ${key}`,
+        summary: summaryParts.join(' · ') || 'Ajuste de tiempo/técnica',
+        prevClicks, newClicks: coffee.clicks,
+        prevRatio, newRatio: coffee.ratio,
+        prevTemp, newTemp: coffee.temp
+      });
+
+      saveCoffees();
+      renderMisCafes();
+    }
+
+    function exportCoffeesJson() {
+      const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), coffees }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ibrewu-mis-cafes.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showIoMsg('Datos exportados en ibrewu-mis-cafes.json.');
+    }
+
+    function importCoffeesJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.coffees) ? parsed.coffees : null);
+          if (!list) throw new Error('Formato inválido');
+          coffees = list;
+          saveCoffees();
+          renderMisCafes();
+          showIoMsg(`Importados ${coffees.length} café(s) correctamente.`);
+        } catch (err) {
+          showIoMsg('Error al importar JSON: formato no válido.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showIoMsg(msg) {
+      const el = document.getElementById('ioStatusMsg');
+      el.innerText = msg;
+      el.style.display = 'block';
+    }
+
+    function renderMisCafes() {
+      renderCoffeeList();
+      populateCoffeeSelectors();
+      renderLeftoverCalc();
+      selectDialInTaste(dialInTaste);
+    }
+
+    loadCoffees();
     renderRecipe();
   </script>
 </body>
