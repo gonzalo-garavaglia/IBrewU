@@ -47,284 +47,477 @@
       --accent-text: #241C17;
     }
 
-    body { background-color: var(--bg-body); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.25s, color 0.25s; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.12); padding: 1.5rem; margin-bottom: 1.5rem; transition: background-color 0.25s, border-color 0.25s; }
-    .btn { background-color: var(--primary); color: white; border-radius: 12px; padding: 0.5rem 1rem; font-weight: bold; border: none; touch-action: manipulation; }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.12);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      border: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
     .btn:active { background-color: var(--primary-active); }
-    .btn-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-    .val-display { font-size: 1.5rem; font-weight: bold; min-width: 70px; text-align: center; }
-    
-    .tab-btn { flex: 1; padding: 0.75rem 0.5rem; text-align: center; font-weight: bold; border-radius: 12px; transition: background-color 0.2s, color 0.2s; font-size: 0.95rem; }
-    .tab-active { background-color: var(--primary); color: white; }
-    .tab-inactive { background-color: var(--tab-inactive-bg); color: var(--tab-inactive-text); }
-    
-    .sub-tab-btn { flex: 1; padding: 0.5rem; text-align: center; font-size: 0.9rem; font-weight: bold; border-radius: 8px; transition: all 0.2s; }
+    .btn-secondary {
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-icon { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; padding: 0; }
+    .val-display { font-size: 1.35rem; font-weight: bold; min-width: 64px; text-align: center; }
+
+    .sub-tab-btn { flex: 1; padding: 0.5rem; text-align: center; font-size: 0.85rem; font-weight: bold; border-radius: 10px; transition: all 0.2s; cursor: pointer; }
     .sub-active { background-color: var(--accent); color: var(--accent-text); }
     .sub-inactive { background-color: var(--sub-inactive-bg); color: var(--sub-inactive-text); border: 1px solid var(--sub-inactive-border); }
 
     .drawer-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.25s ease; opacity: 0; }
     .drawer-content.open { max-height: 1200px; opacity: 1; }
-    .filter-pill { padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 700; border-radius: 999px; transition: all 0.2s; white-space: nowrap; }
-    .filter-active { background-color: var(--primary); color: white; }
-    .filter-inactive { background-color: var(--bg-warm); color: var(--tab-inactive-text); border: 1px solid var(--border-warm); }
 
     .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); }
     .surface-warm { background-color: var(--bg-warm); border: 1px solid var(--border-warm); }
     .accent-text { color: var(--primary); }
     body.dark .accent-text { color: var(--accent); }
-    .theme-toggle { width: 40px; height: 40px; border-radius: 12px; background-color: var(--bg-card); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; box-shadow: 0 2px 4px rgba(0,0,0,0.08); cursor: pointer; }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      background-color: var(--bg-card); border: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; box-shadow: 0 2px 4px rgba(0,0,0,0.08); cursor: pointer;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+    .input-field:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+      padding: 0.35rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700;
+      color: var(--sub-inactive-text); cursor: pointer; transition: all 0.2s;
+    }
+    .nav-item.active { color: var(--primary); background-color: var(--bg-warm); }
+    body.dark .nav-item.active { color: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; width: 100%; max-width: 420px;
+      max-height: 90vh; overflow-y: auto; padding: 1.25rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+    }
   </style>
 </head>
-<body class="p-4 pb-20 max-w-md mx-auto dark">
+<body class="p-4 pb-24 max-w-md mx-auto dark">
 
-  <div class="relative flex items-center justify-center my-6">
-    <h1 class="text-4xl font-extrabold text-center accent-text">IBrewU ☕</h1>
-    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle absolute right-0" aria-label="Cambiar modo claro" title="Cambiar a modo claro">☀️</button>
-  </div>
+  <!-- Barra superior -->
+  <header class="flex items-center justify-between my-4">
+    <h1 class="text-3xl font-extrabold accent-text">IBrewU ☕</h1>
+    <div class="flex items-center gap-2">
+      <button type="button" id="settingsBtn" onclick="openSettingsModal()" class="icon-btn" aria-label="Ajustes" title="Ajustes">⚙️</button>
+      <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="icon-btn" aria-label="Cambiar modo claro" title="Cambiar a modo claro">☀️</button>
+    </div>
+  </header>
 
-  <div class="flex gap-2 mb-6">
-    <button id="tab-v60" class="tab-btn tab-active" onclick="setMainTab('v60')">V60</button>
-    <button id="tab-aero" class="tab-btn tab-inactive" onclick="setMainTab('aero')">Aeropress</button>
-    <button id="tab-grind" class="tab-btn tab-inactive" onclick="setMainTab('grind')">Grind Settings</button>
-  </div>
+  <!-- PESTAÑA 1: PREPARAR -->
+  <main id="view-preparar">
+    <!-- Selector rápido de café activo -->
+    <div class="card !p-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <label for="activeCoffeeSelect" class="text-xs font-bold uppercase tracking-wider accent-text">Café activo</label>
+        <button type="button" onclick="openLeftoverModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg surface-warm accent-text cursor-pointer">
+          ⚖️ Dosis sobrante
+        </button>
+      </div>
+      <select id="activeCoffeeSelect" onchange="selectActiveCoffee(this.value)" class="input-field font-bold">
+      </select>
+      <div id="activeCoffeeBadges" class="flex flex-wrap gap-1.5 mt-2.5 text-xs"></div>
+    </div>
 
-  <div class="card">
-    <div id="menu-v60">
-      <div id="controls-v60-std">
-        <div class="flex justify-between items-center mb-5">
-          <div class="font-bold">Café (g)</div>
-          <div class="flex items-center gap-3">
-            <button class="btn btn-icon" onclick="updateVal('doseStd', -1)">-</button>
-            <span id="doseStdVal" class="val-display">15.0</span>
-            <button class="btn btn-icon" onclick="updateVal('doseStd', 1)">+</button>
-          </div>
-        </div>
-        <div class="flex justify-between items-center mb-5">
-          <div class="font-bold">Ratio (1:X)</div>
-          <div class="flex items-center gap-3">
-            <button class="btn btn-icon" onclick="updateVal('ratioStd', -0.5)">-</button>
-            <span id="ratioStdVal" class="val-display">16.0</span>
-            <button class="btn btn-icon" onclick="updateVal('ratioStd', 0.5)">+</button>
-          </div>
-        </div>
-        <div class="flex justify-between items-center mb-5">
-          <div class="font-bold">Vertidos (Post-bloom)</div>
-          <div class="flex items-center gap-3">
-            <button class="btn btn-icon" onclick="updateVal('poursStd', -1)">-</button>
-            <span id="poursStdVal" class="val-display">2</span>
-            <button class="btn btn-icon" onclick="updateVal('poursStd', 1)">+</button>
+    <!-- Selector de receta -->
+    <div class="card !p-4">
+      <div class="text-xs font-bold uppercase tracking-wider accent-text mb-2">Receta</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="rec-v60" onclick="setRecipe('v60')" class="sub-tab-btn sub-active">V60 Estándar</button>
+        <button type="button" id="rec-hoff" onclick="setRecipe('hoff')" class="sub-tab-btn sub-inactive">AP Hoffmann</button>
+        <button type="button" id="rec-aeroflash" onclick="setRecipe('aeroflash')" class="sub-tab-btn sub-inactive">The AeroFlash</button>
+      </div>
+
+      <!-- Controles V60 -->
+      <div id="controls-v60" class="mt-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-sm">Café (g)</div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-icon" onclick="updateVal('dose', -0.5)">-</button>
+            <span id="doseVal" class="val-display">15.0</span>
+            <button type="button" class="btn btn-icon" onclick="updateVal('dose', 0.5)">+</button>
           </div>
         </div>
         <div class="flex justify-between items-center">
-          <div class="font-bold">Agua Bloom</div>
+          <div class="font-bold text-sm">Ratio (1:X)</div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-icon" onclick="updateVal('ratio', -0.5)">-</button>
+            <span id="ratioVal" class="val-display">16.0</span>
+            <button type="button" class="btn btn-icon" onclick="updateVal('ratio', 0.5)">+</button>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-sm">Temp (°C)</div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-icon" onclick="updateVal('temp', -1)">-</button>
+            <span id="tempVal" class="val-display">93</span>
+            <button type="button" class="btn btn-icon" onclick="updateVal('temp', 1)">+</button>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-sm">Vertidos (Post-bloom)</div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-icon" onclick="updateVal('pours', -1)">-</button>
+            <span id="poursVal" class="val-display">2</span>
+            <button type="button" class="btn btn-icon" onclick="updateVal('pours', 1)">+</button>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-sm">Agua Bloom</div>
           <div class="flex gap-2">
-            <button id="bloom2" class="btn" style="background-color: #D2A679; color: #4A3525" onclick="setBloom(2)">x2</button>
-            <button id="bloom3" class="btn" style="background-color: #6F4E37; color: white" onclick="setBloom(3)">x3</button>
+            <button type="button" id="bloom2" class="btn text-sm" onclick="setBloom(2)">x2</button>
+            <button type="button" id="bloom3" class="btn text-sm" onclick="setBloom(3)">x3</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles AeroPress (Hoffmann / AeroFlash) -->
+      <div id="controls-aero" class="mt-4 space-y-3" style="display: none;">
+        <p id="aeroDesc" class="text-xs opacity-80 font-medium"></p>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="surface-subtle p-2.5 rounded-xl">
+            <div class="text-[11px] opacity-70">Café</div>
+            <div id="aeroDoseDisplay" class="font-bold text-lg accent-text">12.0g</div>
+          </div>
+          <div class="surface-subtle p-2.5 rounded-xl">
+            <div class="text-[11px] opacity-70">Agua</div>
+            <div id="aeroWaterDisplay" class="font-bold text-lg accent-text">200.0g</div>
+          </div>
+          <div class="surface-subtle p-2.5 rounded-xl">
+            <div class="text-[11px] opacity-70">Temp</div>
+            <div id="aeroTempDisplay" class="font-bold text-lg accent-text">93°C</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="menu-aero" style="display: none;">
-      <div class="grid grid-cols-2 gap-2 mb-5">
-        <button id="sub-aero-hoff" class="sub-tab-btn sub-active" onclick="setSubTab('aero', 'hoff')">J. Hoffmann</button>
-        <button id="sub-aero-cold" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'cold')">The AeroFlash</button>
-        <button id="sub-aero-sweet" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'sweet')">Sweet Treat</button>
-        <button id="sub-aero-drips" class="sub-tab-btn sub-inactive" onclick="setSubTab('aero', 'drips')">drips.yu hot aero</button>
-      </div>
-
-      <div id="controls-aero-hoff">
-        <p class="text-sm opacity-80 font-medium">Receta clásica The Ultimate Aeropress.</p>
-        <div class="mt-4 grid grid-cols-2 gap-3">
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-xl accent-text">12g</div>
+    <!-- Drawer K-Ultra -->
+    <div class="card !p-4" id="grinderDrawerCard">
+      <button type="button" onclick="toggleGrinderDrawer()" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer" aria-expanded="false" id="grinderToggleBtn">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full surface-warm accent-text">1Zpresso K-Ultra</span>
+            <span class="text-xs opacity-60">Molienda</span>
           </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Agua</div>
-            <div class="font-bold text-xl accent-text">200g</div>
-          </div>
+          <div id="grinderSummaryLine" class="font-extrabold text-base mt-1 truncate">0.7.2 (72 clics)</div>
         </div>
-        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
-          <span class="font-semibold opacity-80">• Molienda objetivo</span>
-          <span class="font-bold accent-text">Medium-Fine</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="grinderSummaryBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg text-white" style="background-color: var(--primary);">~547 µm</span>
+          <span id="grinderChevron" class="text-lg font-bold accent-text transition-transform duration-200">▾</span>
         </div>
-      </div>
-
-      <div id="controls-aero-cold" style="display: none;">
-        <p class="text-sm opacity-80 font-medium">Rápida, indulgente y consistentemente deliciosa sobre hielo.</p>
-        <div class="mt-4 grid grid-cols-2 gap-3">
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-xl accent-text">15g</div>
+      </button>
+      <div id="grinderDrawer" class="drawer-content">
+        <div class="pt-4 mt-4 space-y-3" style="border-top: 1px solid var(--border-subtle);">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">Ajustar clics</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="btn btn-icon" onclick="updateVal('clicks', -1)">-</button>
+              <span id="clicksVal" class="val-display text-lg">72</span>
+              <button type="button" class="btn btn-icon" onclick="updateVal('clicks', 1)">+</button>
+            </div>
           </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Agua Caliente</div>
-            <div class="font-bold text-xl accent-text">120g</div>
-          </div>
-        </div>
-        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
-          <span class="font-semibold opacity-80">• Grind setting</span>
-          <span class="font-bold accent-text">Medium Fine Grind</span>
-        </div>
-      </div>
-
-      <div id="controls-aero-sweet" style="display: none;">
-        <p class="text-sm opacity-80 font-medium">Invertida · 1 filtro Aesir o 2 filtros estándar.</p>
-        <div class="mt-4 grid grid-cols-3 gap-2">
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-lg accent-text">15g</div>
-          </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Agua</div>
-            <div class="font-bold text-lg accent-text">220 mL</div>
-          </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Temp.</div>
-            <div class="font-bold text-lg accent-text">91°C</div>
-          </div>
-        </div>
-        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
-          <span class="font-semibold opacity-80">• Molienda buscada</span>
-          <span class="font-bold accent-text">Medium (800 - 900 Microns)</span>
-        </div>
-      </div>
-
-      <div id="controls-aero-drips" style="display: none;">
-        <p class="text-sm opacity-80 font-medium">Invertida · Ideal para cafés funky y fermentados. Taza dulce, cremosa y floral.</p>
-        <div class="mt-4 grid grid-cols-3 gap-2">
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Café</div>
-            <div class="font-bold text-lg accent-text">12g</div>
-          </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Agua</div>
-            <div class="font-bold text-lg accent-text">180 mL</div>
-          </div>
-          <div class="surface-subtle p-3 rounded-xl text-center">
-            <div class="text-xs opacity-70">Temp.</div>
-            <div class="font-bold text-lg accent-text">90°C</div>
-          </div>
-        </div>
-        <div class="mt-3 surface-warm px-3 py-2 rounded-xl flex items-center justify-between text-sm">
-          <span class="font-semibold opacity-80">• Molienda objetivo</span>
-          <span class="font-bold accent-text">Medium-Fine</span>
+          <div id="grinderContextChart" class="space-y-2"></div>
         </div>
       </div>
     </div>
 
-    <div id="menu-grind" style="display: none;" class="space-y-4">
-      <div class="flex justify-between items-start gap-2">
+    <!-- Cronómetro -->
+    <div class="card !p-4">
+      <div class="flex items-center justify-between mb-3">
         <div>
-          <h2 class="text-xl font-extrabold accent-text">1Zpresso K-Ultra</h2>
-          <p class="text-xs opacity-75">Rotaciones desde cero (100 clics/vuelta · lectura 0.XX)</p>
+          <div class="text-xs font-bold uppercase tracking-wider accent-text">Cronómetro</div>
+          <div id="timerDisplay" class="text-4xl font-black tracking-tight tabular-nums mt-0.5">00:00</div>
         </div>
-        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full surface-warm accent-text shrink-0">0 – 1400 µm</span>
-      </div>
-
-      <div class="surface-subtle p-3 rounded-xl">
-        <div class="flex justify-between text-[10px] font-bold opacity-70 mb-1">
-          <span>0 (0µm)</span>
-          <span>0.5 (380µm)</span>
-          <span>1.0 (760µm)</span>
-          <span>1.5+ (1140+µm)</span>
-        </div>
-        <div class="h-2 rounded-full flex overflow-hidden opacity-85" style="background-color: var(--track-bg);">
-          <div class="h-full bg-[#4A3525]" style="width: 15%" title="Extra Fine"></div>
-          <div class="h-full bg-[#6F4E37]" style="width: 14%" title="Fine"></div>
-          <div class="h-full bg-[#9E714C]" style="width: 14%" title="Medium Fine"></div>
-          <div class="h-full bg-[#D2A679]" style="width: 14%" title="Medium"></div>
-          <div class="h-full bg-[#DEC09E]" style="width: 14%" title="Medium Coarse"></div>
-          <div class="h-full bg-[#E8D6C0]" style="width: 15%" title="Coarse"></div>
-          <div class="h-full bg-[#F3E5D8]" style="width: 14%" title="Extra Coarse"></div>
-        </div>
-        <div class="flex justify-between text-[9px] opacity-65 mt-1">
-          <span>Extra Fine</span>
-          <span>Fine</span>
-          <span>Med-Fine</span>
-          <span>Medium</span>
-          <span>Med-Coarse</span>
-          <span>Coarse</span>
+        <div class="flex gap-2">
+          <button type="button" id="timerStartBtn" onclick="toggleTimer()" class="btn text-sm">▶ Iniciar</button>
+          <button type="button" onclick="resetTimer()" class="btn-secondary text-sm">↺</button>
         </div>
       </div>
-
-      <div class="flex flex-wrap gap-1.5" id="grindTabFilters">
-        <button type="button" onclick="setGrinderFilter('all')" id="gf-all" class="filter-pill filter-active">Todos</button>
-        <button type="button" onclick="setGrinderFilter('v60')" id="gf-v60" class="filter-pill filter-inactive">V60 / Pour Over</button>
-        <button type="button" onclick="setGrinderFilter('aero')" id="gf-aero" class="filter-pill filter-inactive">AeroPress</button>
-        <button type="button" onclick="setGrinderFilter('espresso')" id="gf-espresso" class="filter-pill filter-inactive">Espresso</button>
-        <button type="button" onclick="setGrinderFilter('other')" id="gf-other" class="filter-pill filter-inactive">Inmersión / Otros</button>
-      </div>
-
-      <div id="grindTabChartList" class="space-y-2.5"></div>
-
-      <div class="p-3 rounded-xl surface-subtle text-xs space-y-1 opacity-90">
-        <div class="font-bold accent-text">Guía rápida K-Ultra (100 clics/vuelta · lectura 0.XX)</div>
-        <div>• <b>Ácido, débil o acuoso:</b> baja <b>3–5 clics</b> (molienda más fina).</div>
-        <div>• <b>Amargo, seco o astringente:</b> sube <b>3–5 clics</b> (molienda más gruesa).</div>
+      <div class="flex gap-2">
+        <button type="button" id="finishBrewBtn" onclick="finishBrew()" class="btn-secondary w-full text-sm">✓ Finalizar extracción</button>
+        <button type="button" id="dialInTriggerBtn" onclick="openDialInModal()" class="btn w-full text-sm" style="display: none;">✨ ¿Cómo salió?</button>
       </div>
     </div>
-  </div>
 
-  <div class="card !p-4" id="grinderDrawerCard">
-    <button type="button" onclick="toggleGrinderDrawer()" class="w-full flex items-center justify-between gap-3 text-left" aria-expanded="false" id="grinderToggleBtn">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full surface-warm accent-text">1Zpresso K-Ultra</span>
-          <span class="text-xs opacity-60">Ajuste de molienda</span>
-        </div>
-        <div id="grinderSummaryLine" class="font-extrabold text-base mt-1 truncate">
-          Sugerido: 0.7.2 (72 clics)
+    <!-- Pasos a seguir -->
+    <div class="card" id="stepsCard">
+      <div class="flex justify-between items-end mb-4 pb-3" style="border-bottom: 1px solid var(--border-subtle);">
+        <h2 class="text-lg font-bold">Pasos a seguir</h2>
+        <div class="text-right">
+          <div class="text-xs opacity-80">Agua Total</div>
+          <div id="totalWater" class="text-2xl font-extrabold accent-text">240.0g</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="grinderSummaryBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg text-white" style="background-color: var(--primary);">~547 µm</span>
-        <span id="grinderChevron" class="text-lg font-bold accent-text transition-transform duration-200">▾</span>
+      <div id="stepsList" class="space-y-2.5"></div>
+    </div>
+  </main>
+
+  <!-- PESTAÑA 2: MIS CAFÉS -->
+  <main id="view-cafes" style="display: none;">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex gap-2 flex-1 mr-2">
+        <button type="button" id="cafes-sub-activos" onclick="setCafesSubTab('Activo')" class="sub-tab-btn sub-active">Activos</button>
+        <button type="button" id="cafes-sub-archivo" onclick="setCafesSubTab('Terminado')" class="sub-tab-btn sub-inactive">Archivo</button>
       </div>
+      <button type="button" onclick="openCoffeeModal()" class="btn text-sm shrink-0">+ Nuevo</button>
+    </div>
+
+    <div id="coffeesList" class="space-y-3"></div>
+  </main>
+
+  <!-- Barra de navegación inferior -->
+  <nav class="bottom-nav">
+    <button type="button" id="nav-preparar" onclick="setMainView('preparar')" class="nav-item active">
+      <span class="text-xl">⏱️</span>
+      <span>Preparar</span>
     </button>
+    <button type="button" id="nav-cafes" onclick="setMainView('cafes')" class="nav-item">
+      <span class="text-xl">🫘</span>
+      <span>Mis Cafés</span>
+    </button>
+  </nav>
 
-    <div id="grinderDrawer" class="drawer-content">
-      <div class="pt-4 mt-4 space-y-4" style="border-top: 1px solid var(--border-subtle);">
-        <div id="grinderActiveBox" class="p-3.5 rounded-xl surface-warm">
-        </div>
-
-        <div id="grinderContextChart" class="space-y-2.5">
-        </div>
-
-        <div class="p-3 rounded-xl surface-subtle text-xs space-y-1 opacity-90">
-          <div class="font-bold accent-text">Guía rápida K-Ultra (100 clics/vuelta · lectura 0.XX)</div>
-          <div>• <b>Ácido, débil o acuoso:</b> baja <b>3–5 clics</b> (molienda más fina).</div>
-          <div>• <b>Amargo, seco o astringente:</b> sube <b>3–5 clics</b> (molienda más gruesa).</div>
-        </div>
+  <!-- MODAL: DOSIS SOBRANTE -->
+  <div id="leftoverModal" class="modal-backdrop">
+    <div class="modal-box space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold accent-text">⚖️ Dosis sobrante</h3>
+        <button type="button" onclick="closeModal('leftoverModal')" class="text-xl font-bold opacity-70 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs opacity-80">Introduce los gramos que quedan al final de la bolsa para recalcular al instante el agua total y cada vertido manteniendo el ratio actual (1:<span id="leftoverRatioLabel">16.0</span>).</p>
+      <div>
+        <label class="text-xs font-bold block mb-1">Gramos de café disponibles (g)</label>
+        <input type="number" step="0.1" min="3" max="60" id="leftoverInput" class="input-field font-bold text-lg" placeholder="Ej. 11.5">
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('leftoverModal')" class="btn-secondary flex-1">Cancelar</button>
+        <button type="button" onclick="applyLeftoverDose()" class="btn flex-1">Recalcular</button>
       </div>
     </div>
   </div>
 
-  <div class="card" id="stepsCard">
-    <div class="flex justify-between items-end mb-4 pb-4" style="border-bottom: 1px solid var(--border-subtle);">
-      <h2 class="text-xl font-bold">Pasos a seguir</h2>
-      <div class="text-right" id="totalWaterContainer">
-        <div class="text-sm opacity-80">Agua Total</div>
-        <div id="totalWater" class="text-3xl font-extrabold accent-text">240.0g</div>
+  <!-- MODAL: ASISTENTE DIAL-IN -->
+  <div id="dialInModal" class="modal-backdrop">
+    <div class="modal-box space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold accent-text">✨ Asistente Dial-in</h3>
+        <button type="button" onclick="closeModal('dialInModal')" class="text-xl font-bold opacity-70 cursor-pointer">✕</button>
+      </div>
+      <div id="dialInContext" class="text-xs surface-warm p-2.5 rounded-xl"></div>
+      <div>
+        <div class="text-xs font-bold uppercase opacity-75 mb-2">¿Qué has notado en taza?</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="selectDialInSymptom('acido')" id="sym-acido" class="sub-tab-btn sub-inactive">🍋 Ácido / Salado</button>
+          <button type="button" onclick="selectDialInSymptom('amargo')" id="sym-amargo" class="sub-tab-btn sub-inactive">🪵 Amargo / Astringente</button>
+          <button type="button" onclick="selectDialInSymptom('aguado')" id="sym-aguado" class="sub-tab-btn sub-inactive">💧 Aguado / Sin cuerpo</button>
+          <button type="button" onclick="selectDialInSymptom('intenso')" id="sym-intenso" class="sub-tab-btn sub-inactive">⚡ Muy intenso / Pesado</button>
+        </div>
+      </div>
+      <div id="dialInOptions" class="space-y-3" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREAR / EDITAR CAFÉ -->
+  <div id="coffeeModal" class="modal-backdrop">
+    <div class="modal-box space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 id="coffeeModalTitle" class="text-lg font-extrabold accent-text">Nuevo Café</h3>
+        <button type="button" onclick="closeModal('coffeeModal')" class="text-xl font-bold opacity-70 cursor-pointer">✕</button>
+      </div>
+
+      <div id="coffeeSuggestionBanner" class="surface-warm p-3 rounded-xl text-xs space-y-1.5" style="display: none;">
+        <div class="font-bold accent-text">💡 Ajuste encontrado en tu Archivo</div>
+        <div id="coffeeSuggestionText"></div>
+        <button type="button" onclick="applyArchiveSuggestion()" class="btn text-xs py-1 px-2.5">Precargar este ajuste</button>
+      </div>
+
+      <input type="hidden" id="cf-id">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="col-span-2">
+          <label class="text-xs font-bold block mb-1">Nombre del café *</label>
+          <input type="text" id="cf-name" class="input-field" placeholder="Ej. Finca La Pradera">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Tostador</label>
+          <input type="text" id="cf-roaster" class="input-field" placeholder="Ej. Nomad">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Origen</label>
+          <input type="text" id="cf-origin" oninput="checkArchiveSuggestion()" class="input-field" placeholder="Ej. Colombia">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Proceso</label>
+          <select id="cf-process" onchange="checkArchiveSuggestion()" class="input-field">
+            <option value="Lavado">Lavado</option>
+            <option value="Natural">Natural</option>
+            <option value="Anaeróbico/Co-fermentado">Anaeróbico/Co-fermentado</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Tueste</label>
+          <select id="cf-roast" class="input-field">
+            <option value="Claro">Claro</option>
+            <option value="Omni/Medio">Omni/Medio</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Clics K-Ultra</label>
+          <input type="number" id="cf-clicks" class="input-field" value="72">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Temp (°C)</label>
+          <input type="number" id="cf-temp" class="input-field" value="93">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Ratio (1:X)</label>
+          <input type="number" step="0.5" id="cf-ratio" class="input-field" value="16">
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Estado</label>
+          <select id="cf-status" class="input-field">
+            <option value="Activo">Activo</option>
+            <option value="Terminado">Terminado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('coffeeModal')" class="btn-secondary flex-1">Cancelar</button>
+        <button type="button" onclick="saveCoffee()" class="btn flex-1">Guardar</button>
       </div>
     </div>
-    <div id="stepsList" class="space-y-3">
+  </div>
+
+  <!-- MODAL: AJUSTES (EXPORTAR / IMPORTAR JSON) -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold accent-text">⚙️ Ajustes y Backup</h3>
+        <button type="button" onclick="closeModal('settingsModal')" class="text-xl font-bold opacity-70 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs opacity-80">Todos tus cafés, ajustes e historial se guardan localmente en este navegador. Exporta una copia de seguridad en JSON cuando quieras.</p>
+      <div class="space-y-2.5">
+        <button type="button" onclick="exportDataJSON()" class="btn w-full">⬇️ Exportar datos (JSON)</button>
+        <label class="btn-secondary w-full block text-center cursor-pointer">
+          ⬆️ Importar datos (JSON)
+          <input type="file" id="importFileInput" accept=".json,application/json" onchange="importDataJSON(event)" class="hidden">
+        </label>
+      </div>
+      <div id="settingsFeedback" class="text-xs font-bold text-center" style="display: none;"></div>
     </div>
   </div>
 
   <script>
-    let mainTab = 'v60';
-    let subAero = 'hoff';
+    // --- STORAGE KEYS ---
+    const LS_COFFEES = 'ibrewu_coffees';
+    const LS_ACTIVE_COFFEE = 'ibrewu_active_coffee_id';
+    const LS_ACTIVE_RECIPE = 'ibrewu_active_recipe';
+    const LS_THEME = 'ibrewu_theme';
 
-    let doseStd = 15.0;
-    let ratioStd = 16.0;
-    let poursStd = 2;
+    // --- DEFAULT DATA ---
+    const DEFAULT_COFFEES = [
+      {
+        id: 'cf_default_1',
+        name: 'Etiopía Guji',
+        roaster: 'Tostador Local',
+        origin: 'Etiopía',
+        process: 'Lavado',
+        roast: 'Claro',
+        clicks: 72,
+        temp: 94,
+        ratio: 16.0,
+        status: 'Activo',
+        history: []
+      },
+      {
+        id: 'cf_default_2',
+        name: 'Colombia Pink Bourbon',
+        roaster: 'Sample Roaster',
+        origin: 'Colombia',
+        process: 'Anaeróbico/Co-fermentado',
+        roast: 'Claro',
+        clicks: 75,
+        temp: 91,
+        ratio: 15.5,
+        status: 'Activo',
+        history: []
+      }
+    ];
+
+    // --- APP STATE ---
+    let coffees = [];
+    let activeCoffeeId = null;
+    let activeRecipe = 'v60'; // 'v60' | 'hoff' | 'aeroflash'
+    let mainView = 'preparar'; // 'preparar' | 'cafes'
+    let cafesSubTab = 'Activo'; // 'Activo' | 'Terminado'
+
+    // Brew parameters (synced with active coffee)
+    let dose = 15.0;
+    let ratio = 16.0;
+    let temp = 93;
+    let pours = 2;
     let bloomMult = 3;
+    let clicks = 72;
 
     let grinderDrawerOpen = false;
-    let grinderFilter = 'all';
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let suggestedArchiveCoffee = null;
 
+    // --- THEME ---
     function applyTheme(isDark) {
       document.body.classList.toggle('dark', isDark);
       const btn = document.getElementById('themeToggleBtn');
@@ -335,298 +528,629 @@
     function toggleTheme() {
       const nextDark = !document.body.classList.contains('dark');
       applyTheme(nextDark);
-      try { localStorage.setItem('ibrewu_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem(LS_THEME, nextDark ? 'dark' : 'light'); } catch (e) {}
     }
 
-    try {
-      const savedTheme = localStorage.getItem('ibrewu_theme');
-      applyTheme(savedTheme !== 'light');
-    } catch (e) {}
+    // --- PERSISTENCE ---
+    function loadState() {
+      try {
+        const savedTheme = localStorage.getItem(LS_THEME);
+        applyTheme(savedTheme !== 'light');
 
-    // Escala de referencia 1Zpresso K-Ultra (100 clics por vuelta; ~7.6 µm por clic en tabla de partículas)
+        const rawCoffees = localStorage.getItem(LS_COFFEES);
+        coffees = rawCoffees ? JSON.parse(rawCoffees) : JSON.parse(JSON.stringify(DEFAULT_COFFEES));
+        if (!Array.isArray(coffees) || coffees.length === 0) {
+          coffees = JSON.parse(JSON.stringify(DEFAULT_COFFEES));
+        }
+
+        activeCoffeeId = localStorage.getItem(LS_ACTIVE_COFFEE);
+        const activeList = coffees.filter(c => c.status === 'Activo');
+        if (!activeCoffeeId || !coffees.some(c => c.id === activeCoffeeId)) {
+          activeCoffeeId = activeList.length ? activeList[0].id : coffees[0].id;
+        }
+
+        const savedRecipe = localStorage.getItem(LS_ACTIVE_RECIPE);
+        if (['v60', 'hoff', 'aeroflash'].includes(savedRecipe)) {
+          activeRecipe = savedRecipe;
+        }
+      } catch (e) {
+        coffees = JSON.parse(JSON.stringify(DEFAULT_COFFEES));
+        activeCoffeeId = coffees[0].id;
+      }
+      syncParamsFromActiveCoffee();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_COFFEES, JSON.stringify(coffees));
+        localStorage.setItem(LS_ACTIVE_COFFEE, activeCoffeeId || '');
+        localStorage.setItem(LS_ACTIVE_RECIPE, activeRecipe);
+      } catch (e) {}
+    }
+
+    function getActiveCoffee() {
+      return coffees.find(c => c.id === activeCoffeeId) || coffees[0];
+    }
+
+    function syncParamsFromActiveCoffee() {
+      const cf = getActiveCoffee();
+      if (!cf) return;
+      clicks = Number(cf.clicks) || 72;
+      temp = Number(cf.temp) || 93;
+      ratio = Number(cf.ratio) || 16.0;
+      if (activeRecipe === 'hoff') dose = 12.0;
+      else if (activeRecipe === 'aeroflash') dose = 15.0;
+      else if (dose <= 0) dose = 15.0;
+    }
+
+    // --- NAVIGATION ---
+    function setMainView(view) {
+      mainView = view;
+      document.getElementById('view-preparar').style.display = view === 'preparar' ? 'block' : 'none';
+      document.getElementById('view-cafes').style.display = view === 'cafes' ? 'block' : 'none';
+      document.getElementById('nav-preparar').classList.toggle('active', view === 'preparar');
+      document.getElementById('nav-cafes').classList.toggle('active', view === 'cafes');
+      if (view === 'cafes') renderCoffeesList();
+      else renderPreparar();
+    }
+
+    // --- K-ULTRA HELPERS ---
     const K_ULTRA_CHART = [
-      { id: 'turkish', name: 'Turkish', category: 'other', minClicks: 5, maxClicks: 29, microns: '40 – 220 µm', profile: 'Extra Fina' },
-      { id: 'espresso', name: 'Espresso', category: 'espresso', minClicks: 23, maxClicks: 50, microns: '180 – 380 µm', profile: 'Fina' },
       { id: 'aeropress', name: 'AeroPress', category: 'aero', minClicks: 42, maxClicks: 126, microns: '320 – 960 µm', profile: 'Fina a Media-Gruesa' },
-      { id: 'moka', name: 'Moka Pot', category: 'other', minClicks: 47, maxClicks: 87, microns: '360 – 660 µm', profile: 'Media-Fina a Media' },
-      { id: 'v60', name: 'V60', category: 'v60', minClicks: 52, maxClicks: 92, microns: '400 – 700 µm', profile: 'Media-Fina a Media' },
-      { id: 'pourover', name: 'Pour Over (General)', category: 'v60', minClicks: 54, maxClicks: 122, microns: '410 – 930 µm', profile: 'Media-Fina a Media-Gruesa' },
-      { id: 'siphon', name: 'Siphon / Steep-and-release', category: 'other', minClicks: 49, maxClicks: 109, microns: '375 – 825 µm', profile: 'Media-Fina a Media-Gruesa' },
-      { id: 'french', name: 'French Press', category: 'other', minClicks: 91, maxClicks: 170, microns: '690 – 1300 µm', profile: 'Media a Extra Gruesa' },
-      { id: 'coldbrew', name: 'Cold Brew / Cold Drip', category: 'other', minClicks: 105, maxClicks: 190, microns: '800 – 1440 µm', profile: 'Media-Gruesa a Extra Gruesa' }
+      { id: 'v60', name: 'V60', category: 'v60', minClicks: 52, maxClicks: 92, microns: '400 – 700 µm', profile: 'Media-Fina a Media' }
     ];
 
-    function formatKUltra(clicks) {
-      const rot = Math.floor(clicks / 100);
-      const rem = clicks % 100;
+    function formatKUltra(c) {
+      const rot = Math.floor(c / 100);
+      const rem = c % 100;
       const num = Math.floor(rem / 10);
       const click = rem % 10;
       return `${rot}.${num}.${click}`;
     }
 
-    function clicksToApproxMicrons(clicks) {
-      return Math.round(clicks * 7.6);
-    }
-
-    function getGrindSuggestion() {
-      if (mainTab === 'v60') {
-        const doseAdj = Math.round((doseStd - 15) / 2.5);
-        const pourAdj = (poursStd - 2) * 2;
-        const suggested = Math.max(52, Math.min(92, 72 + doseAdj + pourAdj));
-        const approxMicrons = clicksToApproxMicrons(suggested);
-        return {
-          recipeName: 'V60 Estándar',
-          chartMethodId: 'v60',
-          suggestedClicks: suggested,
-          rangeMin: 52,
-          rangeMax: 92,
-          targetLabel: `~${approxMicrons} µm (Media)`,
-          reason: `Calculado para ${doseStd.toFixed(1)}g y ${poursStd} vertido${poursStd > 1 ? 's' : ''} post-bloom.`
-        };
-      }
-
-      if (subAero === 'hoff') {
-        return {
-          recipeName: 'AeroPress · J. Hoffmann',
-          chartMethodId: 'aeropress',
-          suggestedClicks: 65,
-          rangeMin: 53,
-          rangeMax: 79,
-          targetLabel: 'Medium-Fine (~495 µm)',
-          reason: 'Extracción rápida estándar de 2 min; punto dulce en el centro de Medium-Fine.'
-        };
-      }
-      if (subAero === 'cold') {
-        return {
-          recipeName: 'AeroPress · The AeroFlash',
-          chartMethodId: 'aeropress',
-          suggestedClicks: 58,
-          rangeMin: 50,
-          rangeMax: 72,
-          targetLabel: 'Medium Fine Grind (~440 µm)',
-          reason: 'Concentrado sobre hielo (120g agua): molienda algo más fina para compensar la menor agua caliente.'
-        };
-      }
-      if (subAero === 'sweet') {
-        return {
-          recipeName: 'AeroPress · Sweet Treat',
-          chartMethodId: 'aeropress',
-          suggestedClicks: 112,
-          rangeMin: 105,
-          rangeMax: 118,
-          targetLabel: 'Medium (800 - 900 Microns)',
-          reason: 'Equivalencia directa a 800–900 µm en la gráfica K-Ultra (1 vuelta completa + 5 a 18 clics) para 2:45–3:00 min.'
-        };
-      }
-      return {
-        recipeName: 'AeroPress · drips.yu hot aero',
-        chartMethodId: 'aeropress',
-        suggestedClicks: 62,
-        rangeMin: 53,
-        rangeMax: 79,
-        targetLabel: 'Medium-Fine (~470 µm)',
-        reason: 'Equilibrio dulce y sedoso para cafés fermentados/funky con 2 min de infusión a 90°C.'
-      };
+    function clicksToApproxMicrons(c) {
+      return Math.round(c * 7.6);
     }
 
     function toggleGrinderDrawer() {
       grinderDrawerOpen = !grinderDrawerOpen;
-      const drawer = document.getElementById('grinderDrawer');
-      const chevron = document.getElementById('grinderChevron');
-      const btn = document.getElementById('grinderToggleBtn');
-      drawer.classList.toggle('open', grinderDrawerOpen);
-      chevron.style.transform = grinderDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-      btn.setAttribute('aria-expanded', grinderDrawerOpen ? 'true' : 'false');
-    }
-
-    function setGrinderFilter(filter) {
-      grinderFilter = filter;
-      ['all', 'v60', 'aero', 'espresso', 'other'].forEach(id => {
-        document.getElementById('gf-' + id).className = id === filter ? 'filter-pill filter-active' : 'filter-pill filter-inactive';
-      });
-      renderGrinderPanel();
-    }
-
-    function renderChartCard(item, highlightClicks = null) {
-      const maxScale = 190;
-      const midClicks = Math.round((item.minClicks + item.maxClicks) / 2);
-      const leftPct = (item.minClicks / maxScale) * 100;
-      const widthPct = Math.max(6, ((item.maxClicks - item.minClicks) / maxScale) * 100);
-      const midPct = (midClicks / maxScale) * 100;
-      const activePct = highlightClicks !== null ? Math.min(99, Math.max(1, (highlightClicks / maxScale) * 100)) : null;
-
-      return `
-        <div class="p-3 rounded-xl ${highlightClicks !== null ? 'surface-warm' : 'surface-subtle'}">
-          <div class="flex justify-between items-center gap-2">
-            <div class="font-bold text-sm">
-              ${item.name}
-              ${highlightClicks !== null ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded text-white align-middle" style="background-color: var(--primary);">Activo</span>' : ''}
-            </div>
-            <div class="text-xs font-extrabold accent-text">${formatKUltra(item.minClicks)} – ${formatKUltra(item.maxClicks)} <span class="font-normal opacity-75">(${item.minClicks}–${item.maxClicks})</span></div>
-          </div>
-          <div class="relative h-2.5 rounded-full my-2.5 overflow-visible" style="background-color: var(--track-bg);">
-            <div class="absolute top-0 bottom-0 rounded-full" style="left: ${leftPct.toFixed(1)}%; width: ${widthPct.toFixed(1)}%; background-color: ${highlightClicks !== null ? 'var(--primary)' : 'var(--accent)'};"></div>
-            <div class="absolute -top-0.5 w-1 rounded-full opacity-80" style="left: calc(${midPct.toFixed(1)}% - 2px); height: 14px; background-color: var(--text-main);" title="Intermedio: ${formatKUltra(midClicks)}"></div>
-            ${activePct !== null ? `<div class="absolute -top-1 w-1.5 rounded-full ring-2 ring-white" style="left: calc(${activePct.toFixed(1)}% - 3px); height: 18px; background-color: var(--text-main);" title="Sugerido: ${formatKUltra(highlightClicks)}"></div>` : ''}
-          </div>
-          <div class="flex justify-between items-center text-[11px] opacity-80 gap-2">
-            <span>${item.profile}</span>
-            <span class="font-semibold">Intermedio: <b class="accent-text">${formatKUltra(midClicks)}</b> (${midClicks}) · ${item.microns}</span>
-          </div>
-        </div>
-      `;
+      document.getElementById('grinderDrawer').classList.toggle('open', grinderDrawerOpen);
+      document.getElementById('grinderChevron').style.transform = grinderDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      document.getElementById('grinderToggleBtn').setAttribute('aria-expanded', grinderDrawerOpen ? 'true' : 'false');
     }
 
     function renderGrinderPanel() {
-      const suggestion = getGrindSuggestion();
-      const dialStr = formatKUltra(suggestion.suggestedClicks);
-      const rangeStr = `${formatKUltra(suggestion.rangeMin)} – ${formatKUltra(suggestion.rangeMax)}`;
-      const midRecipeClicks = Math.round((suggestion.rangeMin + suggestion.rangeMax) / 2);
+      const dialStr = formatKUltra(clicks);
+      const microns = clicksToApproxMicrons(clicks);
+      document.getElementById('grinderSummaryLine').innerText = `${dialStr} (${clicks} clics)`;
+      document.getElementById('grinderSummaryBadge').innerText = `~${microns} µm`;
+      document.getElementById('clicksVal').innerText = clicks;
 
-      document.getElementById('grinderSummaryLine').innerText = `Sugerido: ${dialStr} (${suggestion.suggestedClicks} clics)`;
-      document.getElementById('grinderSummaryBadge').innerText = suggestion.targetLabel.split('(')[0].trim();
+      const chartItem = K_ULTRA_CHART.find(i => i.category === (activeRecipe === 'v60' ? 'v60' : 'aero'));
+      const maxScale = 190;
+      const leftPct = (chartItem.minClicks / maxScale) * 100;
+      const widthPct = Math.max(6, ((chartItem.maxClicks - chartItem.minClicks) / maxScale) * 100);
+      const activePct = Math.min(99, Math.max(1, (clicks / maxScale) * 100));
 
-      document.getElementById('grinderActiveBox').innerHTML = `
-        <div class="flex justify-between items-start gap-3">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider accent-text">Ajuste recomendado · ${suggestion.recipeName}</div>
-            <div class="text-2xl font-extrabold mt-0.5">${dialStr} <span class="text-base font-bold opacity-75">(${suggestion.suggestedClicks} clics)</span></div>
-            <div class="text-xs font-semibold accent-text mt-0.5">${suggestion.targetLabel}</div>
+      document.getElementById('grinderContextChart').innerHTML = `
+        <div class="p-3 rounded-xl surface-warm">
+          <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+            <span>Rango ${chartItem.name}</span>
+            <span class="accent-text">${formatKUltra(chartItem.minClicks)} – ${formatKUltra(chartItem.maxClicks)}</span>
           </div>
-          <div class="text-right shrink-0 surface-subtle px-2.5 py-1.5 rounded-lg">
-            <div class="text-[10px] uppercase opacity-65 font-bold">Rango receta</div>
-            <div class="text-xs font-extrabold">${rangeStr}</div>
-            <div class="text-[11px] opacity-75">Intermedio: <b>${formatKUltra(midRecipeClicks)}</b> (${midRecipeClicks})</div>
+          <div class="relative h-2.5 rounded-full overflow-visible" style="background-color: var(--track-bg);">
+            <div class="absolute top-0 bottom-0 rounded-full" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%; background-color: var(--accent);"></div>
+            <div class="absolute -top-1 w-1.5 rounded-full ring-2 ring-white" style="left:calc(${activePct.toFixed(1)}% - 3px); height:18px; background-color:var(--text-main);"></div>
           </div>
         </div>
-        <p class="text-xs opacity-85 mt-2 leading-relaxed">${suggestion.reason}</p>
       `;
-
-      const contextItems = K_ULTRA_CHART.filter(item => item.category === (mainTab === 'v60' ? 'v60' : 'aero'));
-      document.getElementById('grinderContextChart').innerHTML = contextItems
-        .map(item => renderChartCard(item, item.id === suggestion.chartMethodId ? suggestion.suggestedClicks : null))
-        .join('');
-
-      const items = grinderFilter === 'all'
-        ? K_ULTRA_CHART
-        : K_ULTRA_CHART.filter(item => item.category === grinderFilter);
-
-      document.getElementById('grindTabChartList').innerHTML = items
-        .map(item => renderChartCard(item, null))
-        .join('');
     }
 
-    function setMainTab(tab) {
-      mainTab = tab;
-      document.getElementById('tab-v60').className = tab === 'v60' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
-      document.getElementById('tab-aero').className = tab === 'aero' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
-      document.getElementById('tab-grind').className = tab === 'grind' ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
-      document.getElementById('menu-v60').style.display = tab === 'v60' ? 'block' : 'none';
-      document.getElementById('menu-aero').style.display = tab === 'aero' ? 'block' : 'none';
-      document.getElementById('menu-grind').style.display = tab === 'grind' ? 'block' : 'none';
-
-      const isRecipeTab = tab !== 'grind';
-      document.getElementById('grinderDrawerCard').style.display = isRecipeTab ? 'block' : 'none';
-      document.getElementById('stepsCard').style.display = isRecipeTab ? 'block' : 'none';
-
-      renderRecipe();
+    // --- PREPARAR VIEW ---
+    function selectActiveCoffee(id) {
+      activeCoffeeId = id;
+      syncParamsFromActiveCoffee();
+      saveState();
+      renderPreparar();
     }
 
-    function setSubTab(parent, sub) {
-      if (parent === 'aero') {
-        subAero = sub;
-        ['hoff', 'cold', 'sweet', 'drips'].forEach(id => {
-          document.getElementById('sub-aero-' + id).className = sub === id ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
-          document.getElementById('controls-aero-' + id).style.display = sub === id ? 'block' : 'none';
-        });
+    function setRecipe(rec) {
+      activeRecipe = rec;
+      if (rec === 'hoff') { dose = 12.0; ratio = 16.7; }
+      else if (rec === 'aeroflash') { dose = 15.0; ratio = 8.0; }
+      else {
+        const cf = getActiveCoffee();
+        dose = 15.0;
+        ratio = cf ? Number(cf.ratio) : 16.0;
       }
-      renderRecipe();
+      saveState();
+      renderPreparar();
     }
 
     function updateVal(type, delta) {
-      if(type === 'doseStd') { doseStd = Math.max(5, doseStd + delta); document.getElementById('doseStdVal').innerText = doseStd.toFixed(1); }
-      if(type === 'ratioStd') { ratioStd = Math.max(10, Math.min(20, ratioStd + delta)); document.getElementById('ratioStdVal').innerText = ratioStd.toFixed(1); }
-      if(type === 'poursStd') { poursStd = Math.max(1, Math.min(5, poursStd + delta)); document.getElementById('poursStdVal').innerText = poursStd; }
-      renderRecipe();
+      if (type === 'dose') dose = Math.max(5, Math.round((dose + delta) * 10) / 10);
+      if (type === 'ratio') ratio = Math.max(6, Math.min(22, Math.round((ratio + delta) * 10) / 10));
+      if (type === 'temp') temp = Math.max(75, Math.min(100, temp + delta));
+      if (type === 'pours') pours = Math.max(1, Math.min(5, pours + delta));
+      if (type === 'clicks') clicks = Math.max(10, Math.min(180, clicks + delta));
+      renderPreparar();
     }
 
     function setBloom(mult) {
       bloomMult = mult;
-      document.getElementById('bloom2').style.backgroundColor = mult === 2 ? '#6F4E37' : '#D2A679';
-      document.getElementById('bloom2').style.color = mult === 2 ? 'white' : '#4A3525';
-      document.getElementById('bloom3').style.backgroundColor = mult === 3 ? '#6F4E37' : '#D2A679';
-      document.getElementById('bloom3').style.color = mult === 3 ? 'white' : '#4A3525';
-      renderRecipe();
+      renderPreparar();
     }
 
     function renderStep(title, desc, scaleVal, color) {
       return `
-        <div class="flex justify-between items-center p-4 rounded-xl surface-subtle" style="border-left: 5px solid ${color};">
+        <div class="flex justify-between items-center p-3.5 rounded-xl surface-subtle" style="border-left: 5px solid ${color};">
           <div>
-            <div class="font-bold text-lg">${title}</div>
-            <div class="text-sm opacity-80">${desc}</div>
+            <div class="font-bold text-base">${title}</div>
+            <div class="text-xs opacity-80">${desc}</div>
           </div>
           <div class="text-right shrink-0 ml-3">
-            <div class="text-xs opacity-70">Báscula</div>
-            <div class="font-black text-xl">${scaleVal}</div>
+            <div class="text-[10px] opacity-70">Báscula</div>
+            <div class="font-black text-lg">${scaleVal}</div>
           </div>
         </div>
       `;
     }
 
-    function renderRecipe() {
-      let stepsHtml = '';
-      
-      if (mainTab === 'v60') {
-        document.getElementById('totalWaterContainer').style.display = 'block';
-        const totalWater = doseStd * ratioStd;
-        document.getElementById('totalWater').innerText = totalWater.toFixed(1) + 'g';
+    function renderPreparar() {
+      // Populate active coffee select
+      const sel = document.getElementById('activeCoffeeSelect');
+      const activeCoffees = coffees.filter(c => c.status === 'Activo');
+      const listToShow = activeCoffees.length ? activeCoffees : coffees;
+      sel.innerHTML = listToShow.map(c => `<option value="${c.id}" ${c.id === activeCoffeeId ? 'selected' : ''}>${c.name} (${c.roaster || c.origin || 'Sin origen'})</option>`).join('');
 
-        const bloomWater = doseStd * bloomMult;
-        const remainingWater = totalWater - bloomWater;
-        const waterPerPour = remainingWater / poursStd;
-
-        let runningTotal = bloomWater;
-        stepsHtml += renderStep('1. Bloom', `Añadir ${bloomWater.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#6F4E37');
-
-        for(let i=1; i<=poursStd; i++) {
-          runningTotal += waterPerPour;
-          stepsHtml += renderStep(`${i + 1}. Vertido ${i}`, `Añadir ${waterPerPour.toFixed(1)}g`, `${runningTotal.toFixed(1)}g`, '#D2A679');
-        }
-      } else {
-        document.getElementById('totalWaterContainer').style.display = 'none';
-
-        if(subAero === 'hoff') {
-          stepsHtml += renderStep('1. Agua', 'Añadir 200g de agua', '200g', '#6F4E37');
-          stepsHtml += renderStep('2. Infusión', 'Colocar émbolo y esperar 2 minutos', '-', '#D2A679');
-          stepsHtml += renderStep('3. Swirl', 'Quitar báscula, agitar en círculos suavemente', '-', '#D2A679');
-          stepsHtml += renderStep('4. Reposo', 'Esperar 30 segundos', '-', '#D2A679');
-          stepsHtml += renderStep('5. Presionar', 'Presionar suavemente hasta escuchar el siseo', '-', '#6F4E37');
-        } else if (subAero === 'cold') {
-          stepsHtml += renderStep('1. Preparación', 'Aeropress invertida. Añadir 15g de café (molienda media-fina) y 120ml de agua.', '120g', '#6F4E37');
-          stepsHtml += renderStep('2. Infusión', 'Esperar de 2 a 3 minutos.', '-', '#D2A679');
-          stepsHtml += renderStep('3. Presionar', 'Pon la jarra en la báscula a 0 y presiona suavemente.', '-', '#6F4E37');
-          stepsHtml += renderStep('4. Hielo (Ratio 1:2)', 'Pesa el café extraído y añade hielo a la mitad de su peso (ej: 100g café -> 50g hielo).', '-', '#3b82f6');
-          stepsHtml += renderStep('5. Enfriar', 'Remover hasta que se derrita, servir sobre hielo nuevo y disfrutar.', '-', '#3b82f6');
-        } else if (subAero === 'sweet') {
-          stepsHtml += renderStep('1. Preparación', 'Aeropress invertida con 1 filtro Aesir (o 2 estándar). Añadir 15g de café (Medium 800-900 µm) y agitar para nivelar la cama.', '-', '#6F4E37');
-          stepsHtml += renderStep('2. Bloom (0:00 - 0:40)', 'Verter 70 mL a 91°C en menos de 15s, swirl vigoroso ~5s y dejar en bloom hasta 0:40.', '70g', '#6F4E37');
-          stepsHtml += renderStep('3. Vertido (0:40 - 1:00)', 'A 0:40 verter hasta completar 220 mL a 91°C antes de 1:00.', '220g', '#D2A679');
-          stepsHtml += renderStep('4. Remover y reposar (1:00 - 2:00)', 'Remover adelante y atrás ~15s. A 1:30 poner tapa y reposar hasta 2:00.', '-', '#D2A679');
-          stepsHtml += renderStep('5. Voltear y presionar (2:00 - 3:00)', 'A 2:00 voltear y presionar ~45s - 1 min hasta escuchar el siseo ("The Hiss"). Agitar jarra y disfrutar.', '-', '#6F4E37');
-        } else if (subAero === 'drips') {
-          stepsHtml += renderStep('1. Preparación', 'Molienda media-fina, calentar agua a 90°C, Aeropress invertida y añadir 12g de café.', '-', '#6F4E37');
-          stepsHtml += renderStep('2. Agua', 'Verter 180 mL de agua a 90°C.', '180g', '#6F4E37');
-          stepsHtml += renderStep('3. Infusión', 'Mojar el filtro, cerrar tapa, agitar suavemente (swirl) y esperar 2 minutos.', '-', '#D2A679');
-          stepsHtml += renderStep('4. Presionar', 'Presionar suavemente durante 20-25 segundos y disfrutar.', '-', '#6F4E37');
-        }
+      const cf = getActiveCoffee();
+      const badges = document.getElementById('activeCoffeeBadges');
+      if (cf) {
+        badges.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full surface-warm font-semibold">${cf.process}</span>
+          <span class="px-2 py-0.5 rounded-full surface-subtle font-semibold">${cf.roast}</span>
+          <span class="px-2 py-0.5 rounded-full surface-subtle font-semibold">${formatKUltra(clicks)} (${clicks})</span>
+          <span class="px-2 py-0.5 rounded-full surface-subtle font-semibold">${temp}°C</span>
+          <span class="px-2 py-0.5 rounded-full surface-subtle font-semibold">1:${ratio.toFixed(1)}</span>
+        `;
       }
-      
+
+      // Recipe buttons
+      ['v60', 'hoff', 'aeroflash'].forEach(r => {
+        document.getElementById('rec-' + r).className = activeRecipe === r ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      });
+
+      const isV60 = activeRecipe === 'v60';
+      document.getElementById('controls-v60').style.display = isV60 ? 'block' : 'none';
+      document.getElementById('controls-aero').style.display = isV60 ? 'none' : 'block';
+
+      const totalWater = dose * ratio;
+      document.getElementById('totalWater').innerText = totalWater.toFixed(1) + 'g';
+
+      let stepsHtml = '';
+      if (isV60) {
+        document.getElementById('doseVal').innerText = dose.toFixed(1);
+        document.getElementById('ratioVal').innerText = ratio.toFixed(1);
+        document.getElementById('tempVal').innerText = temp;
+        document.getElementById('poursVal').innerText = pours;
+        document.getElementById('bloom2').style.backgroundColor = bloomMult === 2 ? 'var(--primary)' : 'var(--accent)';
+        document.getElementById('bloom2').style.color = bloomMult === 2 ? 'white' : 'var(--accent-text)';
+        document.getElementById('bloom3').style.backgroundColor = bloomMult === 3 ? 'var(--primary)' : 'var(--accent)';
+        document.getElementById('bloom3').style.color = bloomMult === 3 ? 'white' : 'var(--accent-text)';
+
+        const bloomWater = dose * bloomMult;
+        const remaining = Math.max(0, totalWater - bloomWater);
+        const perPour = remaining / pours;
+        let running = bloomWater;
+        stepsHtml += renderStep('1. Bloom', `Añadir ${bloomWater.toFixed(1)}g a ${temp}°C`, `${running.toFixed(1)}g`, '#6F4E37');
+        for (let i = 1; i <= pours; i++) {
+          running += perPour;
+          stepsHtml += renderStep(`${i + 1}. Vertido ${i}`, `Añadir ${perPour.toFixed(1)}g`, `${running.toFixed(1)}g`, '#D2A679');
+        }
+      } else if (activeRecipe === 'hoff') {
+        document.getElementById('aeroDesc').innerText = 'Receta clásica The Ultimate Aeropress (James Hoffmann).';
+        document.getElementById('aeroDoseDisplay').innerText = `${dose.toFixed(1)}g`;
+        document.getElementById('aeroWaterDisplay').innerText = `${totalWater.toFixed(1)}g`;
+        document.getElementById('aeroTempDisplay').innerText = `${temp}°C`;
+
+        stepsHtml += renderStep('1. Agua', `Añadir ${totalWater.toFixed(1)}g de agua a ${temp}°C`, `${totalWater.toFixed(1)}g`, '#6F4E37');
+        stepsHtml += renderStep('2. Infusión', 'Colocar émbolo y esperar 2 minutos', '-', '#D2A679');
+        stepsHtml += renderStep('3. Swirl', 'Quitar báscula, agitar en círculos suavemente', '-', '#D2A679');
+        stepsHtml += renderStep('4. Reposo', 'Esperar 30 segundos', '-', '#D2A679');
+        stepsHtml += renderStep('5. Presionar', 'Presionar suavemente hasta escuchar el siseo', '-', '#6F4E37');
+      } else {
+        document.getElementById('aeroDesc').innerText = 'The AeroFlash: rápida y consistente sobre hielo.';
+        document.getElementById('aeroDoseDisplay').innerText = `${dose.toFixed(1)}g`;
+        document.getElementById('aeroWaterDisplay').innerText = `${totalWater.toFixed(1)}g`;
+        document.getElementById('aeroTempDisplay').innerText = `${temp}°C`;
+        const iceEst = Math.round(totalWater * 0.42);
+
+        stepsHtml += renderStep('1. Preparación', `Aeropress invertida. ${dose.toFixed(1)}g café y ${totalWater.toFixed(1)}g agua a ${temp}°C.`, `${totalWater.toFixed(1)}g`, '#6F4E37');
+        stepsHtml += renderStep('2. Infusión', 'Esperar de 2 a 3 minutos.', '-', '#D2A679');
+        stepsHtml += renderStep('3. Presionar', 'Presionar suavemente sobre la jarra.', '-', '#6F4E37');
+        stepsHtml += renderStep('4. Hielo (Ratio 1:2)', `Añadir ~${iceEst}g de hielo (mitad del peso extraído).`, '-', '#3b82f6');
+      }
+
       document.getElementById('stepsList').innerHTML = stepsHtml;
       renderGrinderPanel();
     }
 
-    renderRecipe();
+    // --- LEFTOVER DOSE ---
+    function openLeftoverModal() {
+      document.getElementById('leftoverRatioLabel').innerText = ratio.toFixed(1);
+      document.getElementById('leftoverInput').value = dose.toFixed(1);
+      document.getElementById('leftoverModal').classList.add('open');
+    }
+
+    function applyLeftoverDose() {
+      const val = parseFloat(document.getElementById('leftoverInput').value);
+      if (!isNaN(val) && val >= 3 && val <= 60) {
+        dose = Math.round(val * 10) / 10;
+        renderPreparar();
+        closeModal('leftoverModal');
+      }
+    }
+
+    // --- TIMER ---
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerText = '▶ Reanudar';
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          document.getElementById('timerDisplay').innerText = formatTime(timerSeconds);
+        }, 1000);
+        btn.innerText = '⏸ Pausar';
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').innerText = '00:00';
+      document.getElementById('timerStartBtn').innerText = '▶ Iniciar';
+      document.getElementById('dialInTriggerBtn').style.display = 'none';
+    }
+
+    function finishBrew() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      document.getElementById('timerStartBtn').innerText = '▶ Iniciar';
+      document.getElementById('dialInTriggerBtn').style.display = 'block';
+    }
+
+    // --- DIAL-IN ASSISTANT ---
+    function openDialInModal() {
+      const cf = getActiveCoffee();
+      const recNames = { v60: 'V60 Estándar', hoff: 'AeroPress J. Hoffmann', aeroflash: 'The AeroFlash' };
+      document.getElementById('dialInContext').innerHTML = `
+        <b>${cf ? cf.name : 'Café'}</b> · ${cf ? cf.process : ''} (${cf ? cf.roast : ''})<br>
+        Receta: <b>${recNames[activeRecipe]}</b> · ${formatKUltra(clicks)} (${clicks} clics) · ${temp}°C · 1:${ratio.toFixed(1)}
+      `;
+      ['acido', 'amargo', 'aguado', 'intenso'].forEach(s => {
+        document.getElementById('sym-' + s).className = 'sub-tab-btn sub-inactive';
+      });
+      document.getElementById('dialInOptions').style.display = 'none';
+      document.getElementById('dialInModal').classList.add('open');
+    }
+
+    function computeDialInOptions(symptom) {
+      const cf = getActiveCoffee() || { process: 'Lavado', roast: 'Claro' };
+      const isAnaerobic = cf.process === 'Anaeróbico/Co-fermentado';
+      const isLight = cf.roast === 'Claro';
+      const tempCap = isAnaerobic ? 92 : 98;
+      const stepClicks = activeRecipe === 'v60' ? 4 : 3;
+
+      let optA = { title: 'Opción A (Molienda / Ratio)', desc: '', changes: {} };
+      let optB = { title: 'Opción B (Temp / Tiempo)', desc: '', changes: {} };
+
+      if (symptom === 'acido') {
+        const newClicks = Math.max(20, clicks - stepClicks);
+        optA.desc = `Moler más fino: bajar a <b>${formatKUltra(newClicks)}</b> (${newClicks} clics).`;
+        optA.changes = { clicks: newClicks };
+
+        if (isAnaerobic) {
+          const newTemp = Math.min(tempCap, temp + 1);
+          optB.desc = newTemp > temp
+            ? `Modo conservador (Anaeróbico, tope 92°C): subir temperatura a <b>${newTemp}°C</b>.`
+            : `Modo conservador (Anaeróbico ya en ${temp}°C, tope 92°C): alargar infusión/contacto +15s.`;
+          optB.changes = { temp: newTemp };
+        } else {
+          const newTemp = Math.min(tempCap, temp + (isLight ? 2 : 1));
+          optB.desc = `Subir temperatura a <b>${newTemp}°C</b> para extraer más dulzor.`;
+          optB.changes = { temp: newTemp };
+        }
+      } else if (symptom === 'amargo') {
+        const newClicks = Math.min(180, clicks + stepClicks);
+        optA.desc = `Moler más grueso: subir a <b>${formatKUltra(newClicks)}</b> (${newClicks} clics).`;
+        optA.changes = { clicks: newClicks };
+
+        const newTemp = Math.max(85, temp - 2);
+        optB.desc = `Bajar temperatura a <b>${newTemp}°C</b> para suavizar la astringencia.`;
+        optB.changes = { temp: newTemp };
+      } else if (symptom === 'aguado') {
+        const newRatio = Math.max(10, Math.round((ratio - 1.0) * 10) / 10);
+        optA.desc = `Concentrar más: bajar ratio a <b>1:${newRatio.toFixed(1)}</b>.`;
+        optA.changes = { ratio: newRatio };
+
+        const newClicks = Math.max(20, clicks - 2);
+        optB.desc = `Aumentar extracción: moler a <b>${formatKUltra(newClicks)}</b> (${newClicks} clics) y agitar suavemente.`;
+        optB.changes = { clicks: newClicks };
+      } else if (symptom === 'intenso') {
+        const newRatio = Math.min(20, Math.round((ratio + 1.0) * 10) / 10);
+        optA.desc = `Alargar bebida: subir ratio a <b>1:${newRatio.toFixed(1)}</b>.`;
+        optA.changes = { ratio: newRatio };
+
+        const newTemp = Math.max(85, temp - 2);
+        optB.desc = `Reducir intensidad: bajar temperatura a <b>${newTemp}°C</b> y acortar tiempo -15s.`;
+        optB.changes = { temp: newTemp };
+      }
+      return { optA, optB };
+    }
+
+    let currentDialIn = null;
+
+    function selectDialInSymptom(symptom) {
+      ['acido', 'amargo', 'aguado', 'intenso'].forEach(s => {
+        document.getElementById('sym-' + s).className = s === symptom ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      });
+      currentDialIn = { symptom, ...computeDialInOptions(symptom) };
+      const container = document.getElementById('dialInOptions');
+      container.style.display = 'block';
+      container.innerHTML = `
+        <div class="p-3 rounded-xl surface-subtle space-y-2">
+          <div class="text-xs font-extrabold accent-text">${currentDialIn.optA.title}</div>
+          <div class="text-xs">${currentDialIn.optA.desc}</div>
+          <button type="button" onclick="applyDialIn('A')" class="btn text-xs w-full">Aplicar Opción A</button>
+        </div>
+        <div class="p-3 rounded-xl surface-subtle space-y-2">
+          <div class="text-xs font-extrabold accent-text">${currentDialIn.optB.title}</div>
+          <div class="text-xs">${currentDialIn.optB.desc}</div>
+          <button type="button" onclick="applyDialIn('B')" class="btn text-xs w-full">Aplicar Opción B</button>
+        </div>
+      `;
+    }
+
+    function applyDialIn(which) {
+      if (!currentDialIn) return;
+      const opt = which === 'A' ? currentDialIn.optA : currentDialIn.optB;
+      const cf = getActiveCoffee();
+      if (cf) {
+        if (opt.changes.clicks !== undefined) { cf.clicks = opt.changes.clicks; clicks = opt.changes.clicks; }
+        if (opt.changes.temp !== undefined) { cf.temp = opt.changes.temp; temp = opt.changes.temp; }
+        if (opt.changes.ratio !== undefined) { cf.ratio = opt.changes.ratio; ratio = opt.changes.ratio; }
+        cf.history = cf.history || [];
+        cf.history.unshift({
+          date: new Date().toISOString().slice(0, 10),
+          symptom: currentDialIn.symptom,
+          applied: opt.title,
+          summary: opt.desc.replace(/<[^>]+>/g, '')
+        });
+        saveState();
+        renderPreparar();
+      }
+      closeModal('dialInModal');
+    }
+
+    // --- MIS CAFÉS ---
+    function setCafesSubTab(status) {
+      cafesSubTab = status;
+      document.getElementById('cafes-sub-activos').className = status === 'Activo' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      document.getElementById('cafes-sub-archivo').className = status === 'Terminado' ? 'sub-tab-btn sub-active' : 'sub-tab-btn sub-inactive';
+      renderCoffeesList();
+    }
+
+    function renderCoffeesList() {
+      const list = coffees.filter(c => c.status === cafesSubTab);
+      const container = document.getElementById('coffeesList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card text-center text-sm opacity-70">No hay cafés en ${cafesSubTab === 'Activo' ? 'Activos' : 'Archivo'}.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(c => `
+        <div class="card !p-4 space-y-2.5">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <div class="font-extrabold text-base">${c.name}</div>
+              <div class="text-xs opacity-75">${c.roaster || 'Sin tostador'} · ${c.origin || 'Sin origen'}</div>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full surface-warm accent-text">${c.process}</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2 py-1 rounded-lg surface-subtle font-bold">K-Ultra: ${formatKUltra(c.clicks)} (${c.clicks})</span>
+            <span class="px-2 py-1 rounded-lg surface-subtle font-bold">${c.temp}°C</span>
+            <span class="px-2 py-1 rounded-lg surface-subtle font-bold">1:${Number(c.ratio).toFixed(1)}</span>
+            <span class="px-2 py-1 rounded-lg surface-subtle">${c.roast}</span>
+          </div>
+          ${c.history && c.history.length ? `<div class="text-[11px] opacity-75">Último ajuste: ${c.history[0].summary}</div>` : ''}
+          <div class="flex gap-2 pt-1">
+            ${c.status === 'Activo'
+              ? `<button type="button" onclick="useCoffeeAndPrepare('${c.id}')" class="btn text-xs flex-1">Preparar</button>
+                 <button type="button" onclick="openCoffeeModal('${c.id}')" class="btn-secondary text-xs">Editar</button>
+                 <button type="button" onclick="toggleCoffeeStatus('${c.id}')" class="btn-secondary text-xs">Archivar</button>`
+              : `<button type="button" onclick="cloneFromArchive('${c.id}')" class="btn text-xs flex-1">📋 Clonar ajuste</button>
+                 <button type="button" onclick="toggleCoffeeStatus('${c.id}')" class="btn-secondary text-xs">Reactivar</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function useCoffeeAndPrepare(id) {
+      selectActiveCoffee(id);
+      setMainView('preparar');
+    }
+
+    function toggleCoffeeStatus(id) {
+      const cf = coffees.find(c => c.id === id);
+      if (!cf) return;
+      cf.status = cf.status === 'Activo' ? 'Terminado' : 'Activo';
+      saveState();
+      renderCoffeesList();
+    }
+
+    function cloneFromArchive(id) {
+      const src = coffees.find(c => c.id === id);
+      if (!src) return;
+      openCoffeeModal(null, src);
+    }
+
+    function openCoffeeModal(editId = null, cloneSource = null) {
+      suggestedArchiveCoffee = null;
+      document.getElementById('coffeeSuggestionBanner').style.display = 'none';
+      const cf = editId ? coffees.find(c => c.id === editId) : null;
+      document.getElementById('coffeeModalTitle').innerText = cf ? 'Editar Café' : (cloneSource ? 'Nuevo Café (Clonado)' : 'Nuevo Café');
+      document.getElementById('cf-id').value = cf ? cf.id : '';
+      document.getElementById('cf-name').value = cf ? cf.name : '';
+      document.getElementById('cf-roaster').value = cf ? cf.roaster : '';
+      document.getElementById('cf-origin').value = cf ? cf.origin : (cloneSource ? cloneSource.origin : '');
+      document.getElementById('cf-process').value = cf ? cf.process : (cloneSource ? cloneSource.process : 'Lavado');
+      document.getElementById('cf-roast').value = cf ? cf.roast : (cloneSource ? cloneSource.roast : 'Claro');
+      document.getElementById('cf-clicks').value = cf ? cf.clicks : (cloneSource ? cloneSource.clicks : 72);
+      document.getElementById('cf-temp').value = cf ? cf.temp : (cloneSource ? cloneSource.temp : 93);
+      document.getElementById('cf-ratio').value = cf ? cf.ratio : (cloneSource ? cloneSource.ratio : 16.0);
+      document.getElementById('cf-status').value = cf ? cf.status : 'Activo';
+      document.getElementById('coffeeModal').classList.add('open');
+      if (!cf && !cloneSource) checkArchiveSuggestion();
+    }
+
+    function checkArchiveSuggestion() {
+      if (document.getElementById('cf-id').value) return;
+      const origin = document.getElementById('cf-origin').value.trim().toLowerCase();
+      const process = document.getElementById('cf-process').value;
+      const archived = coffees.filter(c => c.status === 'Terminado');
+      let match = origin
+        ? archived.find(c => (c.origin || '').trim().toLowerCase() === origin && c.process === process)
+        : null;
+      if (!match) match = archived.find(c => c.process === process);
+
+      const banner = document.getElementById('coffeeSuggestionBanner');
+      if (match) {
+        suggestedArchiveCoffee = match;
+        document.getElementById('coffeeSuggestionText').innerText =
+          `Coincide con "${match.name}" (${match.origin || 'Sin origen'} · ${match.process}): ${formatKUltra(match.clicks)} (${match.clicks} clics), ${match.temp}°C, 1:${match.ratio}.`;
+        banner.style.display = 'block';
+      } else {
+        suggestedArchiveCoffee = null;
+        banner.style.display = 'none';
+      }
+    }
+
+    function applyArchiveSuggestion() {
+      if (!suggestedArchiveCoffee) return;
+      document.getElementById('cf-clicks').value = suggestedArchiveCoffee.clicks;
+      document.getElementById('cf-temp').value = suggestedArchiveCoffee.temp;
+      document.getElementById('cf-ratio').value = suggestedArchiveCoffee.ratio;
+      document.getElementById('cf-roast').value = suggestedArchiveCoffee.roast;
+      document.getElementById('coffeeSuggestionBanner').style.display = 'none';
+    }
+
+    function saveCoffee() {
+      const id = document.getElementById('cf-id').value;
+      const name = document.getElementById('cf-name').value.trim();
+      if (!name) return;
+
+      const data = {
+        id: id || ('cf_' + Date.now()),
+        name,
+        roaster: document.getElementById('cf-roaster').value.trim(),
+        origin: document.getElementById('cf-origin').value.trim(),
+        process: document.getElementById('cf-process').value,
+        roast: document.getElementById('cf-roast').value,
+        clicks: parseInt(document.getElementById('cf-clicks').value, 10) || 72,
+        temp: parseInt(document.getElementById('cf-temp').value, 10) || 93,
+        ratio: parseFloat(document.getElementById('cf-ratio').value) || 16.0,
+        status: document.getElementById('cf-status').value,
+        history: []
+      };
+
+      if (id) {
+        const idx = coffees.findIndex(c => c.id === id);
+        if (idx !== -1) {
+          data.history = coffees[idx].history || [];
+          coffees[idx] = data;
+        }
+      } else {
+        coffees.unshift(data);
+        if (data.status === 'Activo') activeCoffeeId = data.id;
+      }
+
+      saveState();
+      syncParamsFromActiveCoffee();
+      closeModal('coffeeModal');
+      renderCoffeesList();
+    }
+
+    // --- SETTINGS (EXPORT / IMPORT JSON) ---
+    function openSettingsModal() {
+      document.getElementById('settingsFeedback').style.display = 'none';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function exportDataJSON() {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        coffees,
+        activeCoffeeId,
+        activeRecipe,
+        theme: document.body.classList.contains('dark') ? 'dark' : 'light'
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ibrewu-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showSettingsFeedback('✓ Copia exportada correctamente.');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.coffees)) throw new Error('Formato inválido');
+          coffees = data.coffees;
+          activeCoffeeId = data.activeCoffeeId || (coffees[0] && coffees[0].id);
+          if (['v60', 'hoff', 'aeroflash'].includes(data.activeRecipe)) activeRecipe = data.activeRecipe;
+          if (data.theme) applyTheme(data.theme === 'dark');
+          saveState();
+          syncParamsFromActiveCoffee();
+          renderPreparar();
+          showSettingsFeedback('✓ Datos importados correctamente.');
+        } catch (err) {
+          showSettingsFeedback('✕ Error: archivo JSON no válido.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function showSettingsFeedback(msg) {
+      const el = document.getElementById('settingsFeedback');
+      el.innerText = msg;
+      el.style.display = 'block';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // --- INIT ---
+    loadState();
+    renderPreparar();
   </script>
 </body>
 </html>
